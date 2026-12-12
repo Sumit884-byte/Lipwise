@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Building Lipwise: a browser app that shows, says and checks the lip shapes behind English v and w, with every model running on your own device.">
+<meta name="claude:search" content="Lipwise blog post: on-device pronunciation trainer, v/w lip shapes, wav2vec2 phoneme judging, Kokoro voices, MediaPipe face landmarks, native greetings">
+<title>Vine or wine? Teaching a browser to watch your lips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark light;
+    --ground: light-dark(#fbf6f4, #150b12);
+    --panel:  light-dark(#ffffff, #1f121b);
+    --ink:    light-dark(#22121c, #f4e9ee);
+    --muted:  light-dark(#6d5763, #b9a3ae);
+    --line:   light-dark(#ead9df, #3a2532);
+    --rose:   light-dark(#d6304d, #ff5d73);
+    --rose-soft: light-dark(#fde3e8, #3a1622);
+    --code:   light-dark(#f6edf0, #0f070c);
+    --measure: 40rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font: 400 1.18rem/1.65 "Newsreader", Georgia, serif;
+    font-optical-sizing: auto;
+  }
+  a { color: var(--rose); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  /* ---------- hero ---------- */
+  header.hero { padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 0; max-width: 72rem; margin: 0 auto; }
+  .kicker {
+    font: 600 .78rem/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--rose); margin: 0 0 1rem;
+  }
+  h1 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 800; letter-spacing: -.02em;
+    font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: .98; margin: 0 0 1rem;
+  }
+  .swap { display: inline-grid; color: var(--rose); }
+  .swap > span { grid-area: 1 / 1; transition: opacity .5s ease, transform .5s ease; }
+  .swap > span.off { opacity: 0; transform: translateY(.18em); }
+  .dek { color: var(--muted); font-size: clamp(1.15rem, 2vw, 1.4rem); max-width: 44rem; margin: 0 0 1.5rem; }
+  .byline { font: 400 .85rem/1.4 "JetBrains Mono", monospace; color: var(--muted); margin: 0 0 1.5rem; }
+  figure.video { margin: 0; }
+  figure.video video {
+    width: 100%; max-height: 62vh; aspect-ratio: 16 / 9; display: block; background: #000;
+    border-radius: 14px; border: 1px solid var(--line);
+  }
+  figcaption { font-size: .92rem; color: var(--muted); margin-top: .6rem; line-height: 1.45; }
+  .chapters { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+  .chapters button {
+    font: 500 .8rem/1 "JetBrains Mono", monospace; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 999px; padding: .5rem .8rem; cursor: pointer;
+  }
+  .seek { all: unset; cursor: pointer; color: var(--rose); border-bottom: 1px dotted currentColor; }
+  .chapters button:hover, .chapters button:focus-visible { border-color: var(--rose); color: var(--rose); outline: none; }
+
+  /* ---------- article ---------- */
+  article { max-width: var(--measure); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  article > p:first-of-type::first-letter {
+    font-family: "Fraunces", serif; font-weight: 800; float: left; font-size: 3.6em; line-height: .85;
+    margin: .06em .1em 0 0; color: var(--rose);
+  }
+  h2 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -.01em;
+    font-size: clamp(1.6rem, 3.2vw, 2.1rem); line-height: 1.15; margin: 3.2rem 0 .8rem;
+  }
+  h2 .t { display: block; font: 500 .75rem/1 "JetBrains Mono", monospace; letter-spacing: .1em; color: var(--rose); margin-bottom: .6rem; }
+  h2 .t button { all: unset; cursor: pointer; border-bottom: 1px dotted currentColor; }
+  p { margin: 0 0 1.15rem; }
+  strong { font-weight: 500; color: var(--ink); }
+  em { font-style: italic; }
+  .wide { width: min(58rem, calc(100vw - 2rem)); margin-left: 50%; transform: translateX(-50%); }
+  figure.shot { margin: 2rem 0; }
+  figure.shot img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
+  figure.shot.tall img { max-width: 24rem; margin: 0 auto; }
+  figure.shot.tall figcaption { max-width: 24rem; margin-left: auto; margin-right: auto; }
+  blockquote {
+    margin: 1.8rem 0; padding: .2rem 0 .2rem 1.2rem; border-left: 3px solid var(--rose);
+    font-style: italic; color: var(--ink);
+  }
+  blockquote cite { display: block; font-style: normal; font-size: .9rem; color: var(--muted); margin-top: .4rem; }
+  pre {
+    background: var(--code); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1rem 1.1rem; overflow-x: auto; font: 400 .86rem/1.55 "JetBrains Mono", monospace; margin: 1.5rem 0;
+  }
+  code { font-family: "JetBrains Mono", monospace; font-size: .85em; }
+  p code, li code { background: var(--code); padding: .1em .35em; border-radius: 4px; border: 1px solid var(--line); }
+  .k { color: var(--rose); }
+  .c { color: var(--muted); }
+  ul { padding-left: 1.2rem; margin: 0 0 1.2rem; }
+  li { margin: 0 0 .5rem; }
+  .mac { font-family: "Newsreader", Georgia, serif; font-weight: 500; }
+  .ipa { white-space: nowrap; font-family: "JetBrains Mono", monospace; font-size: .88em; color: var(--rose); }
+
+  /* lip pair diagram */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+  .pair div {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.1rem 1rem; text-align: center;
+  }
+  .pair svg { width: 100%; max-width: 11rem; height: auto; display: block; margin: 0 auto .6rem; }
+  .pair b { font-family: "Fraunces", serif; font-size: 1.6rem; display: block; }
+  .pair span { font-size: .95rem; color: var(--muted); line-height: 1.4; display: block; }
+
+  /* numbers */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .8rem; margin: 2rem 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+  .stat b { font-family: "Fraunces", serif; font-weight: 800; font-size: 2rem; display: block; line-height: 1.05; }
+  .stat span { font-size: .9rem; color: var(--muted); line-height: 1.35; display: block; margin-top: .3rem; }
+
+  .note {
+    background: var(--rose-soft); border-radius: 12px; padding: 1rem 1.2rem; margin: 1.8rem 0; font-size: 1.05rem;
+  }
+  .note b { font-weight: 600; }
+
+  footer.end { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.5rem; font-size: .95rem; color: var(--muted); }
+  footer.end h3 { font: 600 .8rem/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); margin: 0 0 .8rem; }
+  footer.end li { margin-bottom: .45rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .swap > span { transition: none; }
+  }
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    body { font-size: 1.08rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="kicker">Lipwise · build notes</p>
+  <h1><span class="swap" aria-live="off"><span id="w1">Vine.</span><span id="w2" class="off" aria-hidden="true">Wine.</span></span><br>Teaching a browser to watch your lips.</h1>
+  <p class="dek">Two words that differ only in what your mouth does. This is the story of an app that shows you the shape, says it in your accent, and checks your attempt, with every model running on your own device.</p>
+  <p class="byline">About an 8-minute read · Follows the 3-minute demo below</p>
+  <figure class="video">
+    <video id="demo" controls preload="metadata" playsinline poster="poster.jpg">
+      <source src="lipwise-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>The demo was recorded straight from the app, driven by a script. Each section below starts with the moment in the video it explains. Click a time to jump there.</figcaption>
+    <ul class="chapters" aria-label="Video chapters">
+      <li><button data-t="0">0:00 Intro</button></li>
+      <li><button data-t="7">0:08 Watch</button></li>
+      <li><button data-t="43">0:43 Accents</button></li>
+      <li><button data-t="59">0:59 Phrases</button></li>
+      <li><button data-t="119">1:59 Your turn</button></li>
+      <li><button data-t="164">2:44 On-device</button></li>
+    </ul>
+  </figure>
+</header>
+
+<article>
+
+<p>Say <em>vine</em>. Now say <em>wine</em>. Your tongue barely moves between the two. What changes is your lips. For <strong>v</strong>, your top teeth rest on your lower lip and air hisses through the gap. For <strong>w</strong>, your lips push forward into a small circle and don't touch your teeth at all.</p>
+
+<p>If you grew up speaking English, you never think about this. If you grew up speaking Hindi, there's a good chance you hear these two words as the same word, because in Hindi they often are. A 2016 dissertation by Vikas Grover at the CUNY Graduate Center tested Hindi speakers on exactly this pair and put it plainly:</p>
+
+<blockquote>“The /v/-/w/ contrast is a difficult contrast for Hindi speakers to perceive and produce.”
+<cite>Grover, <a href="https://academicworks.cuny.edu/gc_etds/1545">Perception and Production of /v/ and /w/ in Hindi Speakers</a>, CUNY 2016</cite></blockquote>
+
+<p>The same study found that in Hindi the two sounds “are used interchangeably”, and that years of living in the US were “insufficient to allow for perceptual learning”. So you can't simply listen your way out of it, because your ear has been trained to merge the two sounds. You need a different way in, and the most obvious one is your <em>eyes</em>. The difference is visible.</p>
+
+<div class="pair" role="img" aria-label="Two simple lip diagrams: for V the upper teeth rest on the lower lip; for W the lips are rounded and pushed forward.">
+  <div>
+    <svg viewBox="0 0 120 70" aria-hidden="true">
+      <path d="M10 30 Q60 6 110 30 Q60 26 10 30Z" fill="#c9566b"/>
+      <rect x="38" y="28" width="44" height="9" rx="2" fill="#f7f1ea"/>
+      <path d="M12 38 Q60 34 108 38 Q60 64 12 38Z" fill="#d86a7e"/>
+    </svg>
+    <b>v</b><span>Upper teeth on the lower lip. Lips relaxed.</span>
+  </div>
+  <div>
+    <svg viewBox="0 0 120 70" aria-hidden="true">
+      <ellipse cx="60" cy="35" rx="26" ry="22" fill="#c9566b"/>
+      <ellipse cx="60" cy="35" rx="11" ry="9" fill="#2a0f19"/>
+    </svg>
+    <b>w</b><span>Lips rounded and pushed forward. No teeth.</span>
+  </div>
+</div>
+
+<p>That gave me the whole design for Lipwise in three verbs: <strong>see</strong> the shape, <strong>hear</strong> the sound, <strong>try</strong> it yourself and get told what happened. The demo video walks through them in that order, and so does this post.</p>
+
+<h2><span class="t"><button data-t="7">▶ 0:08</button></span>A teacher you can slow down</h2>
+
+<p>The left half of the app is the teacher. Pick a word, and an animated character says it, with the mouth moving through a <em>viseme</em> (the visual counterpart of a phoneme) for each sound. Below it, a timeline shows each sound as a block you can drag through.</p>
+
+<p>The single most useful control turned out to be the speed slider. At 0.4× you can actually watch the teeth land on the lip before the vowel opens. The audio slows down with it, and the browser keeps the pitch the same, so it sounds like a patient person speaking slowly rather than a tape running down. Below 0.25× the browser stops playing audio, so the app goes silent there and says so on screen.</p>
+
+<figure class="shot tall">
+  <img src="watch.jpg" width="1208" height="2018" alt="The Watch panel: word chips (vine, wine, vest, west, fan, pan, fig, pig, fool, pool), an anime-style avatar beside a lips close-up, the F/V shape description, a timeline, and Say it / Slow motion buttons with a speed slider at 0.40×.">
+  <figcaption>Frozen on the <strong>v</strong> of “vine”. The timeline's highlighted block is the current sound, and the close-up on the right shows the teeth on the lip.</figcaption>
+</figure>
+
+<p><strong>The first wrong turn.</strong> The anime avatars (one girl, one boy, picked with a toggle) are standard VRM models. VRM faces come with a fixed set of mouth shapes built for chatting and singing: <span class="ipa">aa, ih, ou, ee, oh</span>. None of them puts the teeth on the lip, which is the exact shape this app exists to teach. I spent a while trying to fake it with blend-shape combinations before admitting the geometry simply isn't there. The fix was humbler: a small, hand-drawn 2D close-up of the lips sits next to the 3D face and does the part the model can't. The page states this limit in its footer rather than hiding it.</p>
+
+<h2><span class="t"><button data-t="43">▶ 0:43</button></span>A voice that sounds the same everywhere</h2>
+
+<p>The first version used the browser's built-in speech. It was fine on my laptop and very different everywhere else: a different voice on every operating system, sometimes robotic, sometimes missing completely. A pronunciation teacher whose pronunciation changes per device is not a teacher.</p>
+
+<p>So every word and phrase is now pre-rendered with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>, a small open-weights text-to-speech model under the Apache-2.0 licence. There's a female and a male voice, in American, British and Indian English accents, and the app just plays MP3s.</p>
+
+<div class="stats">
+  <div class="stat"><b>186</b><span>pre-rendered clips: words, phrases and native greetings</span></div>
+  <div class="stat"><b>1.3 MB</b><span>for all of them together</span></div>
+  <div class="stat"><b>10 / 10</b><span>minimal pairs recognised correctly, for every voice and accent</span></div>
+</div>
+
+<p>That last number has a story. I didn't want to trust my own ears on 60 English clips, so a script plays each one into the same phoneme recogniser the app uses for judging (more on it below) and checks that “vine” is scored as <em>vine</em> and not <em>wine</em>, by a clear margin.</p>
+
+<p><strong>The second wrong turn, and my favourite bug of the project.</strong> The Indian English voices failed the check. Their “wine” was heard as “vine”. The voice model had learned the very merger this app is built to fix. The fix was to stop handing it English spelling and give it phonemes directly, spelling <em>wine</em> as <span class="ipa">uˈaɪn</span>, which starts from a rounded “oo” so the lips <em>have</em> to close into a circle. After that, every voice passed.</p>
+
+<h2><span class="t"><button data-t="59">▶ 0:59</button></span>Hello, namaste, <span class="mac">arigatō</span></h2>
+
+<p>When people talk, they don't only use their mouths. In Japan a thank-you comes with a bow, and in India a greeting often comes with pressed palms. The <strong>Phrases</strong> tab plays seven everyday phrases (hello, thank you, yes, no, sorry, come here, great job) as the avatar performs the gesture that typically goes with them in India, the US and UK, Japan, and the Arab world.</p>
+
+<figure class="shot tall">
+  <img src="phrases.jpg" width="1208" height="2102" alt="The Phrases tab with Japan selected and 'Thank you.' chosen. The avatar stands in a white top, and a card shows ありがとうございます, Arigatō gozaimasu, a Hear it in Japanese button, a note that pitch accent is approximate, and a description of a medium bow.">
+  <figcaption>Japan, “Thank you”. Below the English, the card shows the native phrase, how to read it, and an honest caveat.</figcaption>
+</figure>
+
+<p>Then the obvious request came in: if the avatar is greeting you the Japanese way, it should be able to say it in Japanese too. Kokoro has Hindi and Japanese voices, but the open-source phonemizer I used only speaks English, so feeding it こんにちは produces nonsense. Each native phrase is therefore written out by hand in phonetic symbols, for example <span class="ipa">nəmˈəsteː</span> for namaste, and checked by playing it back into the recogniser.</p>
+
+<p>Some of that checking was humbling. Very short words like Hindi <em>hān</em> or Japanese <em>iie</em> came out garbled, so the app uses the longer forms people actually say (<em>hān jī</em>, <em>iie, chigaimasu</em>). The Arabic glottal stop kept turning into a “t”, and was fixed by writing a vowel break instead. Two Arabic sounds, <span class="ipa">ħ</span> and <span class="ipa">ʕ</span>, don't exist in the voice model at all. The app says that on the card, just as the Japanese card warns that the pitch accent is only approximate. Gestures also vary by region, age and setting, and the page says those too are common patterns, not rules.</p>
+
+<h2><span class="t"><button data-t="119">▶ 1:59</button></span>Your turn: judged by ear, explained by lips</h2>
+
+<p>The right half of the app is the student. Turn on the camera and mic, run a short calibration, and press <strong>Try it</strong>. Two things happen at once.</p>
+
+<p><strong>The ear decides.</strong> A wav2vec2 phoneme recogniser from Meta AI (the <a href="https://huggingface.co/onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX">espeak fine-tune</a>, converted to ONNX) runs in a Web Worker: 4-bit on WebGPU when it's available, int8 on the CPU otherwise. My first instinct was to have it transcribe what you said and compare the result to the target. That's fragile, because a free transcription can wander anywhere. Instead, the app asks a much narrower question: <em>of these two words, which does the audio fit better?</em> The recogniser gives a score for “vine” and for “wine” over the same audio, and the gap between them is the verdict.</p>
+
+<pre><code><span class="c">// src/asr.ts: forced choice between the target and its partner</span>
+<span class="k">const</span> margin = sT - sP;   <span class="c">// score(target) minus score(partner)</span>
+heard = offWord || Math.abs(margin) &lt; MARGIN_UNSURE
+  ? <span class="k">"unsure"</span>
+  : margin &gt; 0 ? <span class="k">"target"</span> : <span class="k">"partner"</span>;</code></pre>
+
+<p>The <code>"unsure"</code> branch matters as much as the other two. If the margin is small (under 2), or the audio doesn't fit either word, the app says <em>not sure</em> instead of guessing. On my offline test set, the 4-bit model got 85 of 100 attempts right overall. On the ones where it did commit to an answer, it was right 95–96% of the time. For a learner, an honest “try again” beats a confident wrong verdict.</p>
+
+<p><strong>The lips explain.</strong> Calibration records <em>your</em> rest, “aah”, “eee”, “ooo”, “fff” and “mmm” shapes from MediaPipe's face landmarks, because everyone's lips are different. The recogniser marks when the first sound happens, and in that window the app checks whether your lips were closer to the teeth-on-lip shape or to the rounded one. A second check compares your whole lip movement with the avatar's, using dynamic time warping so that speaking faster or slower isn't penalised.</p>
+
+<figure class="shot">
+  <img src="result.jpg" width="1108" height="482" alt="Result card: a thinking-face icon, 'Not quite', a badge 'judged by sound only', the text 'That sounded like “wine”', advice to rest the upper teeth on the lower lip, a 'Replay the “v” sound' button, and a technical line: Heard /w aɪ n/, v vs w score −6.6, 603 ms.">
+  <figcaption>The scene from the video: a recording of “wine” fed in when the target was “vine”. The card names the mix-up, gives one physical fix, and offers to replay the sound that was missed.</figcaption>
+</figure>
+
+<p>That card is the payoff of the whole design. It doesn't stop at “wrong”. It says what it heard, what to do with your mouth, and plays the right sound again at the speed you set. On a laptop CPU the judging takes about 0.8 seconds. The card in this capture reports 603 ms.</p>
+
+<p><strong>Then a coach looks at the bigger picture.</strong> One verdict tells you about one try. Below the progress strip, a small coach reads your whole history (kept in your browser) and gives one piece of advice: the pattern it sees (“your v is turning into a w”), what to practise next, a four-step drill, and a button that opens that word in slow motion. If most of your tries couldn't be judged, it tells you that the problem is the recording, not your mouth. After three misses in a row, it slows you down instead of piling on. It's a page of plain rules, not a language model, and it ends every card with the same line: <em>the aim is to be understood, not to lose your accent.</em></p>
+
+<h2><span class="t"><button data-t="164">▶ 2:44</button></span>Nothing leaves your device</h2>
+
+<p>The demo ends on one line, and it was a rule before any code existed: <em>video never leaves the browser</em>. A pronunciation app wants your face and your voice, which are two of the most personal things you can hand to a website. The easiest way to keep that promise is to build no server to send them to.</p>
+
+<ul>
+  <li><strong>The models are files.</strong> The speech recogniser, the face landmarker, the avatars and the voice clips are all served from the app's own folder, so there are no third-party API calls during a session.</li>
+  <li><strong>The cost is a download.</strong> About 500 MB of models are fetched once and cached. The first model load took about 11.5 seconds in my tests. That's the honest price of privacy, and the app shows progress instead of pretending otherwise.</li>
+  <li><strong>The browser is the runtime.</strong> WebGPU where it exists, WebAssembly where it doesn't. kingcavan1988's DEV post <a href="https://dev.to/kingcavan1988/what-breaks-when-you-ship-21-ai-tools-that-never-touch-a-server-3go4">on shipping 21 tools that never touch a server</a> is a good, unvarnished list of what bites when you go this way: cross-origin isolation headers, runtime version pinning, and download size.</li>
+</ul>
+
+<h2>What doesn't work yet</h2>
+
+<div class="note"><b>The big one:</b> every number in this post comes from synthetic voices and synthetic face data. One real person has now tried Lipwise (the calibration at <button class="seek" data-t="124">2:04</button> in the video is theirs), and that single session already found a bug.</div>
+
+<p><strong>What the first real try found.</strong> The microphone was recording far too quietly, so the speech model couldn't tell what was said. The app then fell back to judging by the lips alone and said “Right: your lips made a clear v shape”. But the snapshot on the same card showed relaxed, closed lips. The rule only asked whether the lips were nearer the teeth-on-lip shape or the rounded one, and a resting mouth is flat, so it looks more like a “v” than a “w”. Now a shape only counts if the lips actually moved away from that person's own calibrated rest pose, and without the sound, a half-made shape gets “not sure” instead of a guess. Synthetic faces never rest the way real ones do, so no synthetic test would have caught this.</p>
+
+<ul>
+  <li>The “not sure” threshold and the lip-shape ratios were tuned on that synthetic data. Real mouths, real microphones and real rooms will move them.</li>
+  <li>The Japanese native clips are the weakest. The recogniser itself is shaky on Japanese, so it's hard to say how much of the error is the voice and how much is the judge.</li>
+  <li>The 3D faces still can't show teeth on lip. The 2D close-up is a workaround, not a fix.</li>
+  <li>The app's JavaScript bundle is 1.4 MB before any models load. It works, but it isn't light.</li>
+</ul>
+
+<h2>What's next</h2>
+
+<p>The next milestone is an evaluation page that records real attempts, with consent, kept on the device, and measures the judge against what a human listener hears. After that comes the part every app has to face eventually: three to five real people, a quiet room, and a list of everything they trip over. If the judge holds up, the next sound pair is <em>th</em>, as in <em>think</em> and <em>sink</em>, where the tongue finally gets its turn.</p>
+
+<p>Until then: say <em>vine</em>, and check that your teeth touch your lip.</p>
+
+<footer class="end">
+  <h3>Sources & credits</h3>
+  <ul>
+    <li>Vikas Grover, <a href="https://academicworks.cuny.edu/gc_etds/1545">Perception and Production of /v/ and /w/ in Hindi Speakers</a>, PhD dissertation, CUNY Graduate Center, 2016.</li>
+    <li>kingcavan1988, <a href="https://dev.to/kingcavan1988/what-breaks-when-you-ship-21-ai-tools-that-never-touch-a-server-3go4">What breaks when you ship 21 AI tools that never touch a server</a>, DEV.</li>
+    <li>Writing advice that shaped this post: <a href="https://dev.to/aws/how-to-write-compelling-technical-blogs-4ohh">How to Write Compelling Technical Blogs</a>, AWS on DEV.</li>
+    <li>Voices: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (Apache-2.0). Phoneme model: wav2vec2-lv-60-espeak-cv-ft by Meta AI, ONNX by onnx-community (Apache-2.0). Face landmarks: MediaPipe FaceLandmarker.</li>
+    <li>Avatars: VRM sample model © 2022 pixiv Inc. and “Seed-san” by VirtualCast, Inc., both under the VRM Public License 1.0. Animated icons in the app: Noto Emoji animations by Google (CC BY 4.0).</li>
+  </ul>
+</footer>
+
+</article>
+
+<script>
+  // Headline: Vine. / Wine. toggle, once every 2.4 s; stops for reduced motion.
+  (function () {
+    var a = document.getElementById("w1"), b = document.getElementById("w2");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var on = true;
+    setInterval(function () {
+      on = !on;
+      a.classList.toggle("off", !on); b.classList.toggle("off", on);
+    }, 2400);
+  })();
+  // Chapter buttons seek the demo video.
+  (function () {
+    var v = document.getElementById("demo");
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        v.currentTime = Number(el.dataset.t);
+        v.scrollIntoView({ behavior: "smooth", block: "center" });
+        v.play().catch(function () {});
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1356 @@
+{
+ "generator": "Kokoro-82M (onnx-community/Kokoro-82M-v1.0-ONNX), Apache-2.0",
+ "accents": {
+  "us": {
+   "label": "US",
+   "female": "af_heart",
+   "male": "am_fenrir"
+  },
+  "uk": {
+   "label": "UK",
+   "female": "bf_emma",
+   "male": "bm_george"
+  },
+  "in": {
+   "label": "Indian",
+   "female": "hf_alpha",
+   "male": "hm_omega"
+  }
+ },
+ "clips": {
+  "us": {
+   "female": {
+    "vine": {
+     "file": "us/female/vine.mp3",
+     "text": "vine",
+     "ms": 560,
+     "speech": [
+      60,
+      500
+     ]
+    },
+    "wine": {
+     "file": "us/female/wine.mp3",
+     "text": "wine",
+     "ms": 560,
+     "speech": [
+      60,
+      500
+     ]
+    },
+    "vest": {
+     "file": "us/female/vest.mp3",
+     "text": "vest",
+     "ms": 610,
+     "speech": [
+      60,
+      550
+     ]
+    },
+    "west": {
+     "file": "us/female/west.mp3",
+     "text": "west",
+     "ms": 560,
+     "speech": [
+      60,
+      500
+     ]
+    },
+    "fan": {
+     "file": "us/female/fan.mp3",
+     "text": "fan",
+     "ms": 560,
+     "speech": [
+      60,
+      500
+     ]
+    },
+    "pan": {
+     "file": "us/female/pan.mp3",
+     "text": "pan",
+     "ms": 520,
+     "speech": [
+      60,
+      460
+     ]
+    },
+    "fig": {
+     "file": "us/female/fig.mp3",
+     "text": "fig",
+     "ms": 540,
+     "speech": [
+      60,
+      480
+     ]
+    },
+    "pig": {
+     "file": "us/female/pig.mp3",
+     "text": "pig",
+     "ms": 530,
+     "speech": [
+      60,
+      470
+     ]
+    },
+    "fool": {
+     "file": "us/female/fool.mp3",
+     "text": "fool",
+     "ms": 570,
+     "speech": [
+      60,
+      510
+     ]
+    },
+    "pool": {
+     "file": "us/female/pool.mp3",
+     "text": "pool",
+     "ms": 540,
+     "speech": [
+      60,
+      480
+     ]
+    },
+    "phrase-hello": {
+     "file": "us/female/phrase-hello.mp3",
+     "text": "Hello!",
+     "ms": 610,
+     "speech": [
+      60,
+      550
+     ]
+    },
+    "phrase-thanks": {
+     "file": "us/female/phrase-thanks.mp3",
+     "text": "Thank you.",
+     "ms": 700,
+     "speech": [
+      60,
+      640
+     ]
+    },
+    "phrase-yes": {
+     "file": "us/female/phrase-yes.mp3",
+     "text": "Yes.",
+     "ms": 590,
+     "speech": [
+      60,
+      530
+     ]
+    },
+    "phrase-no": {
+     "file": "us/female/phrase-no.mp3",
+     "text": "No.",
+     "ms": 520,
+     "speech": [
+      60,
+      460
+     ]
+    },
+    "phrase-sorry": {
+     "file": "us/female/phrase-sorry.mp3",
+     "text": "Sorry.",
+     "ms": 620,
+     "speech": [
+      60,
+      560
+     ]
+    },
+    "phrase-come": {
+     "file": "us/female/phrase-come.mp3",
+     "text": "Come here, please.",
+     "ms": 1080,
+     "speech": [
+      60,
+      1020
+     ]
+    },
+    "phrase-great": {
+     "file": "us/female/phrase-great.mp3",
+     "text": "Great job!",
+     "ms": 880,
+     "speech": [
+      60,
+      820
+     ]
+    }
+   },
+   "male": {
+    "vine": {
+     "file": "us/male/vine.mp3",
+     "text": "vine",
+     "ms": 500,
+     "speech": [
+      60,
+      440
+     ]
+    },
+    "wine": {
+     "file": "us/male/wine.mp3",
+     "text": "wine",
+     "ms": 530,
+     "speech": [
+      60,
+      470
+     ]
+    },
+    "vest": {
+     "file": "us/male/vest.mp3",
+     "text": "vest",
+     "ms": 490,
+     "speech": [
+      60,
+      430
+     ]
+    },
+    "west": {
+     "file": "us/male/west.mp3",
+     "text": "west",
+     "ms": 550,
+     "speech": [
+      60,
+      490
+     ]
+    },
+    "fan": {
+     "file": "us/male/fan.mp3",
+     "text": "fan",
+     "ms": 480,
+     "speech": [
+      60,
+      420
+     ]
+    },
+    "pan": {
+     "file": "us/male/pan.mp3",
+     "text": "pan",
+     "ms": 500,
+     "speech": [
+      60,
+      440
+     ]
+    },
+    "fig": {
+     "file": "us/male/fig.mp3",
+     "text": "fig",
+     "ms": 500,
+     "speech": [
+      60,
+      440
+     ]
+    },
+    "pig": {
+     "file": "us/male/pig.mp3",
+     "text": "pig",
+     "ms": 520,
+     "speech": [
+      60,
+      460
+     ]
+    },
+    "fool": {
+     "file": "us/male/fool.mp3",
+     "text": "fool",
+     "ms": 500,
+     "speech": [
+      60,
+      440
+     ]
+    },
+    "pool": {
+     "file": "us/male/pool.mp3",
+     "text": "pool",
+     "ms": 510,
+     "speech": [
+      60,
+      450
+     ]
+    },
+    "phrase-hello": {
+     "file": "us/male/phrase-hello.mp3",
+     "text": "Hello!",
+     "ms": 550,
+     "speech": [
+      60,
+      490
+     ]
+    },
+    "phrase-thanks": {
+     "file": "us/male/phrase-thanks.mp3",
+     "text": "Thank you.",
+     "ms": 670,
+     "speech": [
+      60,
+      610
+     ]
+    },
+    "phrase-yes": {
+     "file": "us/male/phrase-yes.mp3",
+     "text": "Yes.",
+     "ms": 510,
+     "speech": [
+      60,
+      450
+     ]
+    },
+    "phrase-no": {
+     "file": "us/male/phrase-no.mp3",
+     "text": "No.",
+     "ms": 520,
+     "speech": [
+      60,
+      460
+     ]
+    },
+    "phrase-sorry": {
+     "file": "us/male/phrase-sorry.mp3",
+     "text": "Sorry.",
+     "ms": 630,
+     "speech": [
+      60,
+      570
+     ]
+    },
+    "phrase-come": {
+     "file": "us/male/phrase-come.mp3",
+     "text": "Come here, please.",
+     "ms": 980,
+     "speech": [
+      60,
+      920
+     ]
+    },
+    "phrase-great": {
+     "file": "us/male/phrase-great.mp3",
+     "text": "Great job!",
+     "ms": 790,
+     "speech": [
+      60,
+      730
+     ]
+    }
+   }
+  },
+  "uk": {
+   "female": {
+    "vine": {
+     "file": "uk/female/vine.mp3",
+     "text": "vine",
+     "ms": 550,
+     "speech": [
+      60,
+      490
+     ]
+    },
+    "wine": {
+     "file": "uk/female/wine.mp3",
+     "text": "wine",
+     "ms": 550,
+     "speech": [
+      60,
+      490
+     ]
+    },
+    "vest": {
+     "file": "uk/female/vest.mp3",
+     "text": "vest",
+     "ms": 630,
+     "speech": [
+      60,
+      580
+     ]
+    },
+    "west": {
+     "file": "uk/female/west.mp3",
+     "text": "west",
+     "ms": 590,
+     "speech": [
+      60,
+      530
+     ]
+    },
+    "fan": {
+     "file": "uk/female/fan.mp3",
+     "text": "fan",
+     "ms": 540,
+     "speech": [
+      60,
+      480
+     ]
+    },
+    "pan": {
+     "file": "uk/female/pan.mp3",
+     "text": "pan",
+     "ms": 530,
+     "speech": [
+      60,
+      470
+     ]
+    },
+    "fig": {
+     "file": "uk/female/fig.mp3",
+     "text": "fig",
+     "ms": 510,
+     "speech": [
+      60,
+      450
+     ]
+    },
+    "pig": {
+     "file": "uk/female/pig.mp3",
+     "text": "pig",
+     "ms": 510,
+     "speech": [
+      60,
+      450
+     ]
+    },
+    "fool": {
+     "file": "uk/female/fool.mp3",
+     "text": "fool",
+     "ms": 590,
+     "speech": [
+      60,
+      530
+     ]
+    },
+    "pool": {
+     "file": "uk/female/pool.mp3",
+     "text": "pool",
+     "ms": 570,
+     "speech": [
+      60,
+      510
+     ]
+    },
+    "phrase-hello": {
+     "file": "uk/female/phrase-hello.mp3",
+     "text": "Hello!",
+     "ms": 690,
+     "speech": [
+      60,
+      630
+     ]
+    },
+    "phrase-thanks": {
+     "file": "uk/female/phrase-thanks.mp3",
+     "text": "Thank you.",
+     "ms": 780,
+     "speech": [
+      60,
+      720
+     ]
+    },
+    "phrase-yes": {
+     "file": "uk/female/phrase-yes.mp3",
+     "text": "Yes.",
+     "ms": 570,
+     "speech": [
+      60,
+      510
+     ]
+    },
+    "phrase-no": {
+     "file": "uk/female/phrase-no.mp3",
+     "text": "No.",
+     "ms": 610,
+     "speech": [
+      60,
+      550
+     ]
+    },
+    "phrase-sorry": {
+     "file": "uk/female/phrase-sorry.mp3",
+     "text": "Sorry.",
+     "ms": 640,
+     "speech": [
+      60,
+      580
+     ]
+    },
+    "phrase-come": {
+     "file": "uk/female/phrase-come.mp3",
+     "text": "Come here, please.",
+     "ms": 1210,
+     "speech": [
+      60,
+      1150
+     ]
+    },
+    "phrase-great": {
+     "file": "uk/female/phrase-great.mp3",
+     "text": "Great job!",
+     "ms": 1030,
+     "speech": [
+      60,
+      970
+     ]
+    }
+   },
+   "male": {
+    "vine": {
+     "file": "uk/male/vine.mp3",
+     "text": "vine",
+     "ms": 750,
+     "speech": [
+      60,
+      690
+     ]
+    },
+    "wine": {
+     "file": "uk/male/wine.mp3",
+     "text": "wine",
+     "ms": 790,
+     "speech": [
+      60,
+      730
+     ]
+    },
+    "vest": {
+     "file": "uk/male/vest.mp3",
+     "text": "vest",
+     "ms": 650,
+     "speech": [
+      60,
+      590
+     ]
+    },
+    "west": {
+     "file": "uk/male/west.mp3",
+     "text": "west",
+     "ms": 610,
+     "speech": [
+      60,
+      550
+     ]
+    },
+    "fan": {
+     "file": "uk/male/fan.mp3",
+     "text": "fan",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ]
+    },
+    "pan": {
+     "file": "uk/male/pan.mp3",
+     "text": "pan",
+     "ms": 720,
+     "speech": [
+      60,
+      660
+     ]
+    },
+    "fig": {
+     "file": "uk/male/fig.mp3",
+     "text": "fig",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ]
+    },
+    "pig": {
+     "file": "uk/male/pig.mp3",
+     "text": "pig",
+     "ms": 650,
+     "speech": [
+      60,
+      590
+     ]
+    },
+    "fool": {
+     "file": "uk/male/fool.mp3",
+     "text": "fool",
+     "ms": 740,
+     "speech": [
+      60,
+      680
+     ]
+    },
+    "pool": {
+     "file": "uk/male/pool.mp3",
+     "text": "pool",
+     "ms": 730,
+     "speech": [
+      60,
+      670
+     ]
+    },
+    "phrase-hello": {
+     "file": "uk/male/phrase-hello.mp3",
+     "text": "Hello!",
+     "ms": 850,
+     "speech": [
+      60,
+      790
+     ]
+    },
+    "phrase-thanks": {
+     "file": "uk/male/phrase-thanks.mp3",
+     "text": "Thank you.",
+     "ms": 920,
+     "speech": [
+      60,
+      860
+     ]
+    },
+    "phrase-yes": {
+     "file": "uk/male/phrase-yes.mp3",
+     "text": "Yes.",
+     "ms": 750,
+     "speech": [
+      60,
+      690
+     ]
+    },
+    "phrase-no": {
+     "file": "uk/male/phrase-no.mp3",
+     "text": "No.",
+     "ms": 700,
+     "speech": [
+      60,
+      640
+     ]
+    },
+    "phrase-sorry": {
+     "file": "uk/male/phrase-sorry.mp3",
+     "text": "Sorry.",
+     "ms": 760,
+     "speech": [
+      60,
+      700
+     ]
+    },
+    "phrase-come": {
+     "file": "uk/male/phrase-come.mp3",
+     "text": "Come here, please.",
+     "ms": 1420,
+     "speech": [
+      60,
+      1360
+     ]
+    },
+    "phrase-great": {
+     "file": "uk/male/phrase-great.mp3",
+     "text": "Great job!",
+     "ms": 1050,
+     "speech": [
+      60,
+      990
+     ]
+    }
+   }
+  },
+  "in": {
+   "female": {
+    "vine": {
+     "file": "in/female/vine.mp3",
+     "text": "vine",
+     "ms": 750,
+     "speech": [
+      60,
+      690
+     ]
+    },
+    "wine": {
+     "file": "in/female/wine.mp3",
+     "text": "wine",
+     "ms": 760,
+     "speech": [
+      60,
+      700
+     ]
+    },
+    "vest": {
+     "file": "in/female/vest.mp3",
+     "text": "vest",
+     "ms": 710,
+     "speech": [
+      60,
+      650
+     ]
+    },
+    "west": {
+     "file": "in/female/west.mp3",
+     "text": "west",
+     "ms": 760,
+     "speech": [
+      60,
+      700
+     ]
+    },
+    "fan": {
+     "file": "in/female/fan.mp3",
+     "text": "fan",
+     "ms": 690,
+     "speech": [
+      60,
+      630
+     ]
+    },
+    "pan": {
+     "file": "in/female/pan.mp3",
+     "text": "pan",
+     "ms": 620,
+     "speech": [
+      60,
+      560
+     ]
+    },
+    "fig": {
+     "file": "in/female/fig.mp3",
+     "text": "fig",
+     "ms": 610,
+     "speech": [
+      60,
+      550
+     ]
+    },
+    "pig": {
+     "file": "in/female/pig.mp3",
+     "text": "pig",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ]
+    },
+    "fool": {
+     "file": "in/female/fool.mp3",
+     "text": "fool",
+     "ms": 720,
+     "speech": [
+      60,
+      660
+     ]
+    },
+    "pool": {
+     "file": "in/female/pool.mp3",
+     "text": "pool",
+     "ms": 730,
+     "speech": [
+      60,
+      670
+     ]
+    },
+    "phrase-hello": {
+     "file": "in/female/phrase-hello.mp3",
+     "text": "Hello!",
+     "ms": 790,
+     "speech": [
+      60,
+      730
+     ]
+    },
+    "phrase-thanks": {
+     "file": "in/female/phrase-thanks.mp3",
+     "text": "Thank you.",
+     "ms": 760,
+     "speech": [
+      60,
+      700
+     ]
+    },
+    "phrase-yes": {
+     "file": "in/female/phrase-yes.mp3",
+     "text": "Yes.",
+     "ms": 750,
+     "speech": [
+      60,
+      690
+     ]
+    },
+    "phrase-no": {
+     "file": "in/female/phrase-no.mp3",
+     "text": "No.",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ]
+    },
+    "phrase-sorry": {
+     "file": "in/female/phrase-sorry.mp3",
+     "text": "Sorry.",
+     "ms": 780,
+     "speech": [
+      60,
+      720
+     ]
+    },
+    "phrase-come": {
+     "file": "in/female/phrase-come.mp3",
+     "text": "Come here, please.",
+     "ms": 1190,
+     "speech": [
+      60,
+      1130
+     ]
+    },
+    "phrase-great": {
+     "file": "in/female/phrase-great.mp3",
+     "text": "Great job!",
+     "ms": 1120,
+     "speech": [
+      60,
+      1060
+     ]
+    }
+   },
+   "male": {
+    "vine": {
+     "file": "in/male/vine.mp3",
+     "text": "vine",
+     "ms": 710,
+     "speech": [
+      60,
+      650
+     ]
+    },
+    "wine": {
+     "file": "in/male/wine.mp3",
+     "text": "wine",
+     "ms": 750,
+     "speech": [
+      60,
+      690
+     ]
+    },
+    "vest": {
+     "file": "in/male/vest.mp3",
+     "text": "vest",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ]
+    },
+    "west": {
+     "file": "in/male/west.mp3",
+     "text": "west",
+     "ms": 710,
+     "speech": [
+      60,
+      650
+     ]
+    },
+    "fan": {
+     "file": "in/male/fan.mp3",
+     "text": "fan",
+     "ms": 660,
+     "speech": [
+      60,
+      600
+     ]
+    },
+    "pan": {
+     "file": "in/male/pan.mp3",
+     "text": "pan",
+     "ms": 650,
+     "speech": [
+      60,
+      590
+     ]
+    },
+    "fig": {
+     "file": "in/male/fig.mp3",
+     "text": "fig",
+     "ms": 650,
+     "speech": [
+      60,
+      590
+     ]
+    },
+    "pig": {
+     "file": "in/male/pig.mp3",
+     "text": "pig",
+     "ms": 590,
+     "speech": [
+      60,
+      530
+     ]
+    },
+    "fool": {
+     "file": "in/male/fool.mp3",
+     "text": "fool",
+     "ms": 670,
+     "speech": [
+      60,
+      610
+     ]
+    },
+    "pool": {
+     "file": "in/male/pool.mp3",
+     "text": "pool",
+     "ms": 580,
+     "speech": [
+      60,
+      520
+     ]
+    },
+    "phrase-hello": {
+     "file": "in/male/phrase-hello.mp3",
+     "text": "Hello!",
+     "ms": 760,
+     "speech": [
+      60,
+      700
+     ]
+    },
+    "phrase-thanks": {
+     "file": "in/male/phrase-thanks.mp3",
+     "text": "Thank you.",
+     "ms": 810,
+     "speech": [
+      60,
+      750
+     ]
+    },
+    "phrase-yes": {
+     "file": "in/male/phrase-yes.mp3",
+     "text": "Yes.",
+     "ms": 610,
+     "speech": [
+      60,
+      550
+     ]
+    },
+    "phrase-no": {
+     "file": "in/male/phrase-no.mp3",
+     "text": "No.",
+     "ms": 620,
+     "speech": [
+      60,
+      560
+     ]
+    },
+    "phrase-sorry": {
+     "file": "in/male/phrase-sorry.mp3",
+     "text": "Sorry.",
+     "ms": 750,
+     "speech": [
+      60,
+      690
+     ]
+    },
+    "phrase-come": {
+     "file": "in/male/phrase-come.mp3",
+     "text": "Come here, please.",
+     "ms": 1160,
+     "speech": [
+      60,
+      1100
+     ]
+    },
+    "phrase-great": {
+     "file": "in/male/phrase-great.mp3",
+     "text": "Great job!",
+     "ms": 1040,
+     "speech": [
+      60,
+      980
+     ]
+    }
+   }
+  }
+ },
+ "native": {
+  "india": {
+   "female": {
+    "hello": {
+     "file": "native/india/female/hello.mp3",
+     "text": "Namaste",
+     "ms": 1030,
+     "speech": [
+      60,
+      970
+     ]
+    },
+    "thanks": {
+     "file": "native/india/female/thanks.mp3",
+     "text": "Dhanyavaad",
+     "ms": 1060,
+     "speech": [
+      60,
+      1000
+     ]
+    },
+    "yes": {
+     "file": "native/india/female/yes.mp3",
+     "text": "Hān jī",
+     "ms": 980,
+     "speech": [
+      60,
+      920
+     ]
+    },
+    "no": {
+     "file": "native/india/female/no.mp3",
+     "text": "Nahīn",
+     "ms": 740,
+     "speech": [
+      60,
+      680
+     ]
+    },
+    "sorry": {
+     "file": "native/india/female/sorry.mp3",
+     "text": "Māf kījiye",
+     "ms": 1250,
+     "speech": [
+      60,
+      1190
+     ]
+    },
+    "come": {
+     "file": "native/india/female/come.mp3",
+     "text": "Āiye",
+     "ms": 790,
+     "speech": [
+      60,
+      730
+     ]
+    },
+    "great": {
+     "file": "native/india/female/great.mp3",
+     "text": "Bahut baṛhiyā",
+     "ms": 1240,
+     "speech": [
+      60,
+      1180
+     ]
+    }
+   },
+   "male": {
+    "hello": {
+     "file": "native/india/male/hello.mp3",
+     "text": "Namaste",
+     "ms": 960,
+     "speech": [
+      60,
+      900
+     ]
+    },
+    "thanks": {
+     "file": "native/india/male/thanks.mp3",
+     "text": "Dhanyavaad",
+     "ms": 1110,
+     "speech": [
+      60,
+      1050
+     ]
+    },
+    "yes": {
+     "file": "native/india/male/yes.mp3",
+     "text": "Hān jī",
+     "ms": 830,
+     "speech": [
+      60,
+      770
+     ]
+    },
+    "no": {
+     "file": "native/india/male/no.mp3",
+     "text": "Nahīn",
+     "ms": 790,
+     "speech": [
+      60,
+      730
+     ]
+    },
+    "sorry": {
+     "file": "native/india/male/sorry.mp3",
+     "text": "Māf kījiye",
+     "ms": 1230,
+     "speech": [
+      60,
+      1170
+     ]
+    },
+    "come": {
+     "file": "native/india/male/come.mp3",
+     "text": "Āiye",
+     "ms": 840,
+     "speech": [
+      60,
+      780
+     ]
+    },
+    "great": {
+     "file": "native/india/male/great.mp3",
+     "text": "Bahut baṛhiyā",
+     "ms": 1320,
+     "speech": [
+      60,
+      1260
+     ]
+    }
+   }
+  },
+  "japan": {
+   "female": {
+    "hello": {
+     "file": "native/japan/female/hello.mp3",
+     "text": "Konnichiwa",
+     "ms": 940,
+     "speech": [
+      60,
+      880
+     ]
+    },
+    "thanks": {
+     "file": "native/japan/female/thanks.mp3",
+     "text": "Arigatō gozaimasu",
+     "ms": 1480,
+     "speech": [
+      60,
+      1420
+     ]
+    },
+    "yes": {
+     "file": "native/japan/female/yes.mp3",
+     "text": "Hai",
+     "ms": 760,
+     "speech": [
+      60,
+      700
+     ]
+    },
+    "no": {
+     "file": "native/japan/female/no.mp3",
+     "text": "Iie, chigaimasu",
+     "ms": 1260,
+     "speech": [
+      60,
+      1200
+     ]
+    },
+    "sorry": {
+     "file": "native/japan/female/sorry.mp3",
+     "text": "Sumimasen",
+     "ms": 1010,
+     "speech": [
+      60,
+      950
+     ]
+    },
+    "come": {
+     "file": "native/japan/female/come.mp3",
+     "text": "Kochira e dōzo",
+     "ms": 1230,
+     "speech": [
+      60,
+      1170
+     ]
+    },
+    "great": {
+     "file": "native/japan/female/great.mp3",
+     "text": "Sugoi desu ne",
+     "ms": 1070,
+     "speech": [
+      60,
+      1010
+     ]
+    }
+   },
+   "male": {
+    "hello": {
+     "file": "native/japan/male/hello.mp3",
+     "text": "Konnichiwa",
+     "ms": 1010,
+     "speech": [
+      60,
+      950
+     ]
+    },
+    "thanks": {
+     "file": "native/japan/male/thanks.mp3",
+     "text": "Arigatō gozaimasu",
+     "ms": 2150,
+     "speech": [
+      60,
+      2090
+     ]
+    },
+    "yes": {
+     "file": "native/japan/male/yes.mp3",
+     "text": "Hai",
+     "ms": 660,
+     "speech": [
+      60,
+      600
+     ]
+    },
+    "no": {
+     "file": "native/japan/male/no.mp3",
+     "text": "Iie, chigaimasu",
+     "ms": 1320,
+     "speech": [
+      60,
+      1260
+     ]
+    },
+    "sorry": {
+     "file": "native/japan/male/sorry.mp3",
+     "text": "Sumimasen",
+     "ms": 1120,
+     "speech": [
+      60,
+      1060
+     ]
+    },
+    "come": {
+     "file": "native/japan/male/come.mp3",
+     "text": "Kochira e dōzo",
+     "ms": 1760,
+     "speech": [
+      60,
+      1700
+     ]
+    },
+    "great": {
+     "file": "native/japan/male/great.mp3",
+     "text": "Sugoi desu ne",
+     "ms": 1670,
+     "speech": [
+      60,
+      1610
+     ]
+    }
+   }
+  },
+  "arab": {
+   "female": {
+    "hello": {
+     "file": "native/arab/female/hello.mp3",
+     "text": "Marhaba",
+     "ms": 780,
+     "speech": [
+      60,
+      720
+     ]
+    },
+    "thanks": {
+     "file": "native/arab/female/thanks.mp3",
+     "text": "Shukran",
+     "ms": 800,
+     "speech": [
+      60,
+      740
+     ]
+    },
+    "yes": {
+     "file": "native/arab/female/yes.mp3",
+     "text": "Na'am",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ]
+    },
+    "no": {
+     "file": "native/arab/female/no.mp3",
+     "text": "Lā",
+     "ms": 580,
+     "speech": [
+      60,
+      520
+     ]
+    },
+    "sorry": {
+     "file": "native/arab/female/sorry.mp3",
+     "text": "Āsfa",
+     "ms": 720,
+     "speech": [
+      60,
+      660
+     ]
+    },
+    "come": {
+     "file": "native/arab/female/come.mp3",
+     "text": "Ta'āl",
+     "ms": 720,
+     "speech": [
+      60,
+      660
+     ]
+    },
+    "great": {
+     "file": "native/arab/female/great.mp3",
+     "text": "Mumtāz",
+     "ms": 860,
+     "speech": [
+      60,
+      800
+     ]
+    }
+   },
+   "male": {
+    "hello": {
+     "file": "native/arab/male/hello.mp3",
+     "text": "Marhaba",
+     "ms": 750,
+     "speech": [
+      60,
+      690
+     ]
+    },
+    "thanks": {
+     "file": "native/arab/male/thanks.mp3",
+     "text": "Shukran",
+     "ms": 750,
+     "speech": [
+      60,
+      690
+     ]
+    },
+    "yes": {
+     "file": "native/arab/male/yes.mp3",
+     "text": "Na'am",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ]
+    },
+    "no": {
+     "file": "native/arab/male/no.mp3",
+     "text": "Lā",
+     "ms": 580,
+     "speech": [
+      60,
+      520
+     ]
+    },
+    "sorry": {
+     "file": "native/arab/male/sorry.mp3",
+     "text": "Āsif",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ]
+    },
+    "come": {
+     "file": "native/arab/male/come.mp3",
+     "text": "Ta'āl",
+     "ms": 690,
+     "speech": [
+      60,
+      630
+     ]
+    },
+    "great": {
+     "file": "native/arab/male/great.mp3",
+     "text": "Mumtāz",
+     "ms": 800,
+     "speech": [
+      60,
+      740
+     ]
+    }
+   }
+  }
+ }
+}

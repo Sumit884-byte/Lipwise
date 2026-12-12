@@ -1,0 +1,18 @@
+node_modules
+dist
+public/mediapipe
+public/models
+public/ort
+scripts/.cache
+video/build
+
+# video-related
+video/
+*.mp4
+
+# agent-related
+.claude/
+CLAUDE.md
+AGENTS.md
+.DS_Store
+.env*

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lipwise · Risk check</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Lipwise</h1>
+      <nav><a href="./">Practice</a><a href="./riskcheck.html" aria-current="page">Risk check</a></nav>
+    </header>
+    <main>
+      <section class="panel">
+        <h2>Risk check: can the camera tell "vine" from "wine"?</h2>
+        <p class="muted small">
+          Record each word 5 times (the order is shuffled). Each take is 2.2 seconds: keep your mouth relaxed while it says
+          <em>get ready</em>, then say the word once, normally, when it says <em>say it</em>. The mic is used only to find
+          when you start speaking; only its volume level is kept. No audio or video is stored or uploaded.
+        </p>
+        <div class="rc-grid">
+          <div class="cam small-cam">
+            <video id="video" playsinline muted></video>
+            <canvas id="overlay" width="640" height="480"></canvas>
+            <button id="start" class="primary cam-start">Start camera + mic</button>
+            <span id="fps" class="badge" hidden></span>
+          </div>
+          <div>
+            <div id="prompt" class="prompt">—</div>
+            <div id="cue" class="cue"></div>
+            <div class="controls">
+              <button id="record" class="primary" disabled>● Record take (Space)</button>
+              <button id="undo" disabled>Undo last take</button>
+            </div>
+            <div id="meter" class="meter"><span></span></div>
+            <p id="counts" class="muted"></p>
+            <div class="controls">
+              <button id="export">Download takes (JSON)</button>
+              <label class="filebtn">Load takes (JSON) <input id="import" type="file" accept="application/json" /></label>
+              <button id="clear">Clear all</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="results">
+        <h2>Results</h2>
+        <div id="verdict" class="verdict muted">Record at least 3 takes of each word to see results.</div>
+        <h3>Features that separate the words best</h3>
+        <p class="muted small">Each dot is one take: how far the blendshape rose above your resting face, from 250 ms before you start voicing to 150 ms after. The bar is the average.</p>
+        <div id="strips" class="charts"></div>
+        <h3>Over time, lined up at the moment you start voicing</h3>
+        <p class="muted small">The shaded band is the window used for the dots above.</p>
+        <div id="traces" class="charts"></div>
+        <details>
+          <summary>All 52 blendshapes (table)</summary>
+          <div id="table"></div>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/riskcheck.ts"></script>
+  </body>
+</html>

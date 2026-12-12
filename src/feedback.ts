@@ -1,6 +1,6 @@
 // Turn the sound judgement and the lip judgement into one verdict and plain sentences.
 import type { AudioJudgement } from "./asr";
-import { LEXICON, LIP_TIP, SHAPE_DESC, SOUND_TIP, SOUND_VISEME } from "./lexicon";
+import { HOW, LEXICON, LIP_TIP, SHAPE_DESC, SOUND_LABEL, SOUND_TIP, SOUND_VISEME, TONGUE_FIX, type WordInfo } from "./lexicon";
 import type { ShapeResult } from "./lipmatch";
 
 export type Verdict = "right" | "wrong" | "unsure";
@@ -22,15 +22,15 @@ const q = (s: string) => `“${s}”`;
 
 export function decide(word: string, audio: AudioJudgement | null, lips: LipsInput, voiceFound: boolean): Feedback {
   const info = LEXICON[word];
-  const s = info.sound, ps = info.partnerSound;
+  if (!voiceFound) {
+    return { verdict: "unsure", basis: "", headline: "I didn't hear you.", detail: "Speak a little louder, or move closer to the microphone, and say the word when the cue turns green.", replay: false };
+  }
+  if (info.kind === "tongue") return decideTongue(info, audio);
+  const s = info.sound as keyof typeof LIP_TIP, ps = info.partnerSound as keyof typeof LIP_TIP;
   const lipShape = lips.status === "ok" ? lips.shape?.shape ?? "unclear" : "unclear";
   const sawPartner = SHAPE_DESC[SOUND_VISEME[ps] as keyof typeof SHAPE_DESC];
   const fixLips = `${cap(sawPartner)}, which makes a ${q(ps)}. For ${q(s)}, ${LIP_TIP[s]}`;
   const basisBoth = lips.status === "ok" ? "sound and lips" : "sound only";
-
-  if (!voiceFound) {
-    return { verdict: "unsure", basis: "", headline: "I didn't hear you.", detail: "Speak a little louder, or move closer to the microphone, and say the word when the cue turns green.", replay: false };
-  }
 
   if (audio && audio.heard === "target") {
     if (lipShape === "partner") {
@@ -58,6 +58,26 @@ export function decide(word: string, audio: AudioJudgement | null, lips: LipsInp
   const lipsWhy =
     lips.status === "no-face" ? "I couldn't see your face clearly either." : lips.status === "uncalibrated" ? "Calibrate the camera so your lips can be checked too." : "Your lip shape wasn't clear either.";
   return { verdict: "unsure", basis: "", headline: "Not sure. Try again?", detail: `${why} ${lipsWhy} Say it a little slower and clearer.`, replay: false };
+}
+
+/**
+ * Tongue sounds: the camera can't see the tongue, so only the sound decides. A miss gets the fix
+ * for that particular mix-up (e.g. th heard as s: the tongue stayed behind the teeth).
+ */
+function decideTongue(info: WordInfo, audio: AudioJudgement | null): Feedback {
+  const s = info.sound, S = q(SOUND_LABEL[s]);
+  const how = `For ${S}, ${HOW[s]}`;
+  if (audio && audio.heard === "target")
+    return { verdict: "right", basis: "sound only", headline: `Clear ${S}. That was ${q(info.word)}.`, detail: "That's where your tongue should be. Do it a few more times so it sticks.", replay: false };
+  if (audio && audio.heard === "partner")
+    return {
+      verdict: "wrong", basis: "sound only", headline: `That sounded like ${q(info.partner)}.`,
+      detail: `${TONGUE_FIX[`${s}>${info.partnerSound}`] ?? how} ${SOUND_TIP[s]}`, replay: true,
+    };
+  const why = !audio
+    ? "The speech model isn't ready yet, and tongue sounds can only be judged by sound."
+    : audio.offWord ? `That didn't sound much like ${q(info.word)} or ${q(info.partner)}.` : "I couldn't tell from the sound.";
+  return { verdict: "unsure", basis: "", headline: "Not sure. Try again?", detail: `${why} ${how} Watch the side view, then say it a little slower.`, replay: false };
 }
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);

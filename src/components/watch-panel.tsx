@@ -14,12 +14,15 @@ import { engine, type AvatarId, type Tab } from "@/engine";
 import { useEngine } from "@/hooks/use-engine";
 import { CULTURES, NATIVE_LANG, PHRASES, type CultureId } from "@/phrases";
 import { MIN_AUDIO_RATE, ACCENT_LABEL, type Accent, type Gender } from "@/voice";
-import { WORDS, type VisemeId } from "@/visemes";
+import { GROUPS } from "@/lexicon";
+import { SideThumb } from "@/components/side-thumb";
+import { type VisemeId } from "@/visemes";
 import { cn } from "@/lib/utils";
 
 // Stable callback refs: the engine draws into these elements directly.
 const face2dRef = (el: HTMLDivElement | null) => engine.attachFace2D(el);
 const closeupRef = (el: HTMLDivElement | null) => engine.attachCloseup(el);
+const sideRef = (el: HTMLDivElement | null) => engine.attachSide(el);
 const host3dRef = (el: HTMLDivElement | null) => engine.attach3D(el);
 
 const CULTURE_ICON: Record<CultureId, IconName> = { india: "pray", usuk: "wave", japan: "blossom", arab: "heart" };
@@ -30,6 +33,15 @@ const SHAPES: { id: VisemeId; label: string; icon: IconName; hint: string }[] = 
   { id: "U", label: "U / OO", icon: "kissing", hint: "Lips rounded and pushed forward" },
   { id: "W", label: "W", icon: "kissingSmile", hint: "Small tight circle that opens into the vowel" },
 ];
+const TONGUE_SHAPES: { id: VisemeId; label: string; hint: string }[] = [
+  { id: "TH", label: "TH", hint: "Tip between the teeth" },
+  { id: "SS", label: "S / Z", hint: "Tip just behind the top teeth, not touching" },
+  { id: "SH", label: "SH", hint: "Pulled back, middle raised, lips forward" },
+  { id: "DD", label: "T / D / N", hint: "Tip presses on the ridge, then lets go" },
+  { id: "LL", label: "L", hint: "Tip holds on the ridge, voice flows round the sides" },
+  { id: "RR", label: "R", hint: "Tip curled back, touching nothing" },
+];
+
 
 /** Single-select toggle group that never deselects. */
 function Pick<T extends string>({ value, onChange, items, label, size = "sm" }: { value: T; onChange: (v: T) => void; items: { value: T; label: React.ReactNode; title?: string }[]; label: string; size?: "sm" | "default" }) {
@@ -62,10 +74,16 @@ function AvatarStage() {
           <div className="absolute inset-x-3 bottom-3 rounded-lg bg-background/80 p-2 text-center text-xs text-muted-foreground backdrop-blur">Gestures need a 3D avatar: pick Girl or Boy.</div>
         )}
       </div>
-      <figure className="flex flex-col justify-center">
-        <div ref={closeupRef} className="avatar closeup aspect-[144/100] overflow-hidden rounded-xl bg-stage ring-1 ring-border" />
-        <figcaption className="mt-1.5 text-center text-xs text-muted-foreground">Lips close-up</figcaption>
-      </figure>
+      <div className="flex flex-col justify-center gap-2">
+        <figure>
+          <div ref={closeupRef} className="avatar closeup aspect-[144/100] overflow-hidden rounded-xl bg-stage ring-1 ring-border" />
+          <figcaption className="mt-1 text-center text-xs text-muted-foreground">Lips close-up</figcaption>
+        </figure>
+        <figure>
+          <div ref={sideRef} className="avatar sideview aspect-[232/170] overflow-hidden rounded-xl bg-stage ring-1 ring-border" />
+          <figcaption className="mt-1 text-center text-xs text-muted-foreground">Inside the mouth: the tongue</figcaption>
+        </figure>
+      </div>
     </div>
   );
 }
@@ -104,24 +122,36 @@ function Timeline() {
 function WordChips() {
   const word = useEngine((s) => s.word);
   return (
-      <ToggleGroup type="single" variant="outline" value={word} onValueChange={(v) => v && engine.setWord(v)} className="flex-wrap justify-start gap-1.5" aria-label="Word">
-        {Object.keys(WORDS).map((w) => (
-          <ToggleGroupItem key={w} value={w} className="rounded-md! border px-3.5 font-medium data-[state=on]:border-brand data-[state=on]:bg-brand/15 data-[state=on]:text-brand">
-            {w}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+    <div className="space-y-2">
+      {GROUPS.map((g) => (
+        <div key={g.kind} className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span className="w-14 text-xs font-medium uppercase tracking-wide text-muted-foreground">{g.label}</span>
+          <ToggleGroup type="single" variant="outline" value={word} onValueChange={(v) => v && engine.setWord(v)} className="flex-1 flex-wrap justify-start gap-1.5" aria-label={`${g.label} words`}>
+            {g.pairs.map((pair) => (
+              <span key={pair[0]} className="mr-1.5 inline-flex gap-1">
+                {pair.map((w) => (
+                  <ToggleGroupItem key={w} value={w} className="rounded-md! border px-3 font-medium data-[state=on]:border-brand data-[state=on]:bg-brand/15 data-[state=on]:text-brand">
+                    {w}
+                  </ToggleGroupItem>
+                ))}
+              </span>
+            ))}
+          </ToggleGroup>
+        </div>
+      ))}
+    </div>
   );
 }
 
 function WordControls() {
-  const { speed, label, tip } = useEngine((s) => ({ speed: s.speed, label: s.label, tip: s.tip }));
+  const { speed, label, tip, voiceNote } = useEngine((s) => ({ speed: s.speed, label: s.label, tip: s.tip, voiceNote: s.voiceNote }));
   return (
     <div className="space-y-4">
       <p className="min-h-10 text-sm">
         <span className="font-semibold">{label}</span> <span className="text-muted-foreground">{tip}</span>
       </p>
       <Timeline />
+      {voiceNote && <p className="text-xs text-muted-foreground">{voiceNote}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <Button id="say" onClick={() => engine.sayWord(false)} className="gap-2">
           <LottieIcon name="speaking" size={20} /> Say it
@@ -143,6 +173,20 @@ function WordControls() {
               <TooltipTrigger asChild>
                 <Button variant="outline" className="h-auto flex-col gap-1 py-2.5" onClick={() => engine.replayViseme(s.id)} data-viseme={s.id}>
                   <LottieIcon name={s.icon} size={34} />
+                  <span className="text-xs font-semibold">{s.label}</span>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>{s.hint}</TooltipContent>
+            </Tooltip>
+          ))}
+        </div>
+        <p className="pt-1 text-sm text-muted-foreground">Just the tongue</p>
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+          {TONGUE_SHAPES.map((s) => (
+            <Tooltip key={s.id}>
+              <TooltipTrigger asChild>
+                <Button variant="outline" className="h-auto flex-col gap-1 px-1.5 py-1.5" onClick={() => engine.replayViseme(s.id)} data-viseme={s.id}>
+                  <SideThumb id={s.id} className="aspect-[126/92] w-full rounded-md bg-stage" />
                   <span className="text-xs font-semibold">{s.label}</span>
                 </Button>
               </TooltipTrigger>
@@ -253,7 +297,7 @@ export function WatchPanel() {
         </Tabs>
         <AvatarStage />
         {tab === "words" ? <WordControls /> : <PhraseCard />}
-        <p className="text-[11px] text-muted-foreground">{engine.avatarCredit() && `${engine.avatarCredit()}. The 3D face can't show teeth on lip, so use the close-up for F/V.`}</p>
+        <p className="text-[11px] text-muted-foreground">{engine.avatarCredit() && `${engine.avatarCredit()}. The 3D face can't show teeth on lip or the tongue, so use the close-up and the side view.`}</p>
       </CardContent>
     </Card>
   );

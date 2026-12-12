@@ -7,7 +7,8 @@ import { LottieIcon, type IconName } from "@/components/lottie-icon";
 import { Avatar } from "@/avatar";
 import { engine, type Analysis } from "@/engine";
 import { LIPS_OUTER } from "@/face";
-import { LEXICON, SOUND_VISEME } from "@/lexicon";
+import { LEXICON, SOUND_LABEL, SOUND_VISEME } from "@/lexicon";
+import { SideThumb } from "@/components/side-thumb";
 import { VISEMES } from "@/visemes";
 import { cn } from "@/lib/utils";
 
@@ -53,6 +54,7 @@ function Meter({ name, value }: { name: string; value: number }) {
 
 export function ResultCard({ a }: { a: Analysis }) {
   const info = LEXICON[a.word];
+  const S = q(SOUND_LABEL[info.sound]);
   const v = VERDICT[a.fb.verdict];
   const mine = useRef<HTMLCanvasElement>(null);
   const target = useRef<HTMLDivElement>(null);
@@ -62,7 +64,7 @@ export function ResultCard({ a }: { a: Analysis }) {
     if (lips && target.current) new Avatar(target.current, "128 268 144 100", `Target lip shape for ${info.sound}`).render(VISEMES[SOUND_VISEME[info.sound]]);
   }, [a, lips, info.sound]);
   const tech = a.audio
-    ? `Heard /${a.audio.transcript || "…"}/ · ${q(info.sound)} vs ${q(info.partnerSound)} score ${a.audio.margin >= 0 ? "+" : ""}${a.audio.margin.toFixed(1)}${a.audio.offWord ? " · off-word" : ""} · ${Math.round(a.audio.ms)} ms`
+    ? `Heard /${a.audio.transcript || "…"}/ · ${S} vs ${q(SOUND_LABEL[info.partnerSound])} score ${a.audio.margin >= 0 ? "+" : ""}${a.audio.margin.toFixed(1)}${a.audio.offWord ? " · off-word" : ""} · ${Math.round(a.audio.ms)} ms`
     : "";
   return (
     <div id="result" className={cn("animate-in fade-in slide-in-from-bottom-2 space-y-3 rounded-xl border-l-4 bg-muted/50 p-4 ring-1 ring-border", v.tone)}>
@@ -85,17 +87,23 @@ export function ResultCard({ a }: { a: Analysis }) {
         <div className="flex gap-3">
           <figure className="text-center text-xs text-muted-foreground">
             <canvas ref={mine} className="h-[110px] w-40 rounded-lg" />
-            <figcaption className="mt-1">Your lips at the {q(info.sound)}</figcaption>
+            <figcaption className="mt-1">Your lips at the {S}</figcaption>
           </figure>
           <figure className="text-center text-xs text-muted-foreground">
             <div ref={target} className="avatar h-[110px] w-40 overflow-hidden rounded-lg bg-stage" />
-            <figcaption className="mt-1">Target {q(info.sound)}</figcaption>
+            <figcaption className="mt-1">Target {S}</figcaption>
           </figure>
         </div>
       )}
+      {info.kind === "tongue" && a.fb.verdict !== "right" && (
+        <figure className="text-xs text-muted-foreground">
+          <SideThumb id={SOUND_VISEME[info.sound]} className="h-[110px] w-[150px] rounded-lg bg-stage" />
+          <figcaption className="mt-1">Where your tongue goes for {S}</figcaption>
+        </figure>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="outline" className="gap-1.5" onClick={() => engine.replayViseme(SOUND_VISEME[info.sound])}>
-          <RotateCcw /> Replay the {q(info.sound)} sound
+          <RotateCcw /> Replay the {S} sound
         </Button>
         <span className="text-xs text-muted-foreground">at the speed set on the left</span>
       </div>

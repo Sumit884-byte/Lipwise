@@ -38,6 +38,11 @@ export class VoicePlayer {
     return m?.clips[accent]?.[gender]?.[key] ?? m?.clips.us?.[gender]?.[key] ?? null;
   }
 
+  /** Whether this accent has its own clip (otherwise `clip` falls back to US English). */
+  async hasOwnClip(accent: Accent, gender: Gender, key: string): Promise<boolean> {
+    return !!(await this.manifest)?.clips[accent]?.[gender]?.[key];
+  }
+
   async nativeClip(culture: string, gender: Gender, phrase: string): Promise<Clip | null> {
     return (await this.manifest)?.native[culture]?.[gender]?.[phrase] ?? null;
   }

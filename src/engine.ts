@@ -11,9 +11,10 @@ import { decide, type Feedback } from "./feedback";
 import { LEXICON, SOUND_VISEME } from "./lexicon";
 import { classifyShape, lipMatch, type MatchResult, type ShapeResult, type TakeFrame } from "./lipmatch";
 import { Mic, envelope } from "./mic";
+import { SideView } from "./sideview";
 import { addAttempt, loadAttempts, type Attempt } from "./progress";
 import { CULTURES, PHRASES, type CultureId } from "./phrases";
-import { VoicePlayer, type Accent, type Clip, type Gender } from "./voice";
+import { ACCENT_LABEL, VoicePlayer, type Accent, type Clip, type Gender } from "./voice";
 import { LEAD_IN, VISEME_INFO, WORDS, buildTimeline, isolatedViseme, sample, spanAt, textToSegments, type Timeline, type VisemeId } from "./visemes";
 
 export type AvatarId = "girl" | "boy" | "diagram";
@@ -67,6 +68,7 @@ export interface State {
 const POSE_ICON: Record<PoseId, PoseIcon> = { rest: "neutral", aa: "wow", ee: "grin", oo: "kissing", ff: "lips", mm: "zipper" };
 const TAKE_MS = 2400;
 const READY_MS = 400;
+const clear = (el: HTMLElement) => (el.replaceChildren(), el);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const store = {
   get: <T extends string>(k: string, d: T) => (localStorage.getItem(`lipwise.${k}`) as T | null) ?? d,
@@ -85,6 +87,7 @@ export class Engine {
   private last = 0;
   private face2d: Avatar | null = null;
   private closeup: Avatar | null = null;
+  private side: SideView | null = null;
   private face3d: Avatar3D | null = null;
   private host3d: HTMLElement | null = null;
   readonly voice = new VoicePlayer();
@@ -148,12 +151,18 @@ export class Engine {
   }
 
   // ---------- elements handed over by components ----------
+  // React (StrictMode, in development) can attach the same element twice: clear it first so
+  // only one drawing lives in it, or a frozen first copy covers the live one.
   attachFace2D(el: HTMLElement | null) {
-    this.face2d = el ? new Avatar(el) : null;
+    this.face2d = el ? new Avatar(clear(el)) : null;
     this.show();
   }
   attachCloseup(el: HTMLElement | null) {
-    this.closeup = el ? new Avatar(el, "128 268 144 100", "Close-up of the avatar's lips") : null;
+    this.closeup = el ? new Avatar(clear(el), "128 268 144 100", "Close-up of the avatar's lips") : null;
+    this.show();
+  }
+  attachSide(el: HTMLElement | null) {
+    this.side = el ? new SideView(clear(el)) : null;
     this.show();
   }
   attach3D(el: HTMLElement | null) {
@@ -179,9 +188,10 @@ export class Engine {
 
   // ---------- avatar & playback ----------
   private spansOf(tl: Timeline) {
+    // The first sound is the one being practised, so it is the one highlighted.
     return tl.spans
       .filter((s) => s.seg.viseme !== "rest")
-      .map((s) => ({ left: (s.start / tl.duration) * 100, width: ((s.end - s.start) / tl.duration) * 100, phone: s.seg.phone, key: !!VISEME_INFO[s.seg.viseme] }));
+      .map((s, i) => ({ left: (s.start / tl.duration) * 100, width: ((s.end - s.start) / tl.duration) * 100, phone: s.seg.phone, key: i === 0 && !!VISEME_INFO[s.seg.viseme] }));
   }
 
   async setAvatar(id: AvatarId) {
@@ -217,6 +227,7 @@ export class Engine {
     this.face2d?.render(p);
     this.face3d?.render(p);
     this.closeup?.render(p);
+    this.side?.render(p);
     this.tickListeners.forEach((l) => l(this.t, this.tl.duration));
     const span = spanAt(this.tl, this.t);
     const info = span && VISEME_INFO[span.seg.viseme];
@@ -256,7 +267,7 @@ export class Engine {
     this.voice.stop();
     this.tl = buildTimeline(WORDS[w]);
     this.t = 0;
-    this.set({ word: w, playing: false, spans: this.spansOf(this.tl) });
+    this.set({ word: w, playing: false, spans: this.spansOf(this.tl), voiceNote: null });
     this.show();
   }
 
@@ -313,6 +324,8 @@ export class Engine {
     const { word, gender, accent, speed } = this.state;
     const rate = slow ? speed : 1;
     const c = await this.voice.clip(accent, gender, word);
+    const own = accent === "us" || (await this.voice.hasOwnClip(accent, gender, word));
+    this.set({ voiceNote: own ? null : `The ${ACCENT_LABEL[accent]} ${gender} voice doesn't say “${word}” clearly, so you're hearing the US ${gender} voice.` });
     return this.sayClip(c, word, WORDS[word], rate, "en-US");
   }
 
@@ -478,7 +491,8 @@ export class Engine {
     const lipsStatus = !this.cal ? "uncalibrated" : faceShare < 0.5 ? "no-face" : "ok";
     let shape: ShapeResult | null = null, match: MatchResult | null = null;
     if (this.cal && lipsStatus === "ok" && level.found) {
-      shape = classifyShape(this.cal, frames, { start: first.start - 200, end: first.end + 80 }, SOUND_VISEME[info.sound], SOUND_VISEME[info.partnerSound]);
+      // Tongue sounds can't be seen, so only lip words get a shape check; all get the overall match.
+      if (info.kind === "lips") shape = classifyShape(this.cal, frames, { start: first.start - 200, end: first.end + 80 }, SOUND_VISEME[info.sound], SOUND_VISEME[info.partnerSound]);
       match = lipMatch(this.cal, w, frames, span);
     }
     const fb = decide(w, audio, { status: lipsStatus, shape }, level.found);

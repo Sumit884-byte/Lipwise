@@ -20,6 +20,7 @@ export class Avatar {
   private teethU: SVGRectElement;
   private teethL: SVGRectElement;
   private tongue: SVGEllipseElement;
+  private tongueTip: SVGEllipseElement;
   private upper: SVGPathElement;
   private lower: SVGPathElement;
   private seam: SVGPathElement;
@@ -59,7 +60,9 @@ export class Avatar {
     this.tongue = el("ellipse", { fill: "#c0545e" });
     this.teethU = el("rect", { fill: "#fbfaf5", rx: 3 });
     this.teethL = el("rect", { fill: "#f1efe6", rx: 3 });
-    inside.append(this.tongue, this.teethU, this.teethL);
+    // th: the tongue tip shows between the teeth, in front of them.
+    this.tongueTip = el("ellipse", { fill: "#d9707a", stroke: "#a8434e", "stroke-width": 1 });
+    inside.append(this.tongue, this.teethU, this.teethL, this.tongueTip);
     this.upper = el("path", { fill: "#c4636a" });
     this.lower = el("path", { fill: "#cf7177" });
     this.seam = el("path", { stroke: "#7a2f36", "stroke-width": 2, fill: "none", "stroke-linecap": "round" });
@@ -71,7 +74,7 @@ export class Avatar {
   }
 
   render(p: MouthParams) {
-    const { w, open, up, lo, round, teethU, teethL, press, tuck } = p;
+    const { w, open, up, lo, round, teethU, teethL, press, tuck, tongueOut } = p;
     const jaw = open * 0.55; // chin drops as the mouth opens
 
     // Face outline with a chin that follows the jaw.
@@ -150,5 +153,11 @@ export class Avatar {
     this.tongue.setAttribute("cy", String(yBot + 6));
     this.tongue.setAttribute("rx", String(w * 0.6));
     this.tongue.setAttribute("ry", String(Math.max(0, open * 0.35)));
+
+    this.tongueTip.setAttribute("cx", String(CX));
+    this.tongueTip.setAttribute("cy", String(CY + 1));
+    this.tongueTip.setAttribute("rx", String(w * 0.42));
+    this.tongueTip.setAttribute("ry", String(Math.max(0, open * 0.42)));
+    this.tongueTip.setAttribute("opacity", String(Math.min(1, tongueOut)));
   }
 }

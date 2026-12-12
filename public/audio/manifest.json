@@ -23,83 +23,137 @@
     "vine": {
      "file": "us/female/vine.mp3",
      "text": "vine",
-     "ms": 560,
+     "ms": 580,
      "speech": [
       60,
-      500
-     ]
+      520
+     ],
+     "check": {
+      "margin": 7.9,
+      "offWord": false,
+      "heard": "v aɪ n",
+      "from": "text@1"
+     }
     },
     "wine": {
      "file": "us/female/wine.mp3",
      "text": "wine",
-     "ms": 560,
+     "ms": 580,
      "speech": [
       60,
-      500
-     ]
+      520
+     ],
+     "check": {
+      "margin": 7,
+      "offWord": false,
+      "heard": "w aɪ n",
+      "from": "text@1"
+     }
     },
     "vest": {
      "file": "us/female/vest.mp3",
      "text": "vest",
-     "ms": 610,
+     "ms": 620,
      "speech": [
       60,
-      550
-     ]
+      560
+     ],
+     "check": {
+      "margin": 10.1,
+      "offWord": false,
+      "heard": "v ɛ s t i",
+      "from": "text@1"
+     }
     },
     "west": {
      "file": "us/female/west.mp3",
      "text": "west",
-     "ms": 560,
-     "speech": [
-      60,
-      500
-     ]
-    },
-    "fan": {
-     "file": "us/female/fan.mp3",
-     "text": "fan",
-     "ms": 560,
-     "speech": [
-      60,
-      500
-     ]
-    },
-    "pan": {
-     "file": "us/female/pan.mp3",
-     "text": "pan",
-     "ms": 520,
-     "speech": [
-      60,
-      460
-     ]
-    },
-    "fig": {
-     "file": "us/female/fig.mp3",
-     "text": "fig",
-     "ms": 540,
-     "speech": [
-      60,
-      480
-     ]
-    },
-    "pig": {
-     "file": "us/female/pig.mp3",
-     "text": "pig",
-     "ms": 530,
-     "speech": [
-      60,
-      470
-     ]
-    },
-    "fool": {
-     "file": "us/female/fool.mp3",
-     "text": "fool",
      "ms": 570,
      "speech": [
       60,
       510
-     ]
+     ],
+     "check": {
+      "margin": 5.7,
+      "offWord": false,
+      "heard": "w ɛ s t ɪ",
+      "from": "text@1"
+     }
+    },
+    "fan": {
+     "file": "us/female/fan.mp3",
+     "text": "fan",
+     "ms": 570,
+     "speech": [
+      60,
+      510
+     ],
+     "check": {
+      "margin": 7.1,
+      "offWord": false,
+      "heard": "f ɛ n",
+      "from": "text@1"
+     }
+    },
+    "pan": {
+     "file": "us/female/pan.mp3",
+     "text": "pan",
+     "ms": 540,
+     "speech": [
+      60,
+      480
+     ],
+     "check": {
+      "margin": 4,
+      "offWord": false,
+      "heard": "p æ n",
+      "from": "text@1"
+     }
+    },
+    "fig": {
+     "file": "us/female/fig.mp3",
+     "text": "fig",
+     "ms": 580,
+     "speech": [
+      60,
+      520
+     ],
+     "check": {
+      "margin": 7.3,
+      "offWord": false,
+      "heard": "f eː ɡ",
+      "from": "text@1"
+     }
+    },
+    "pig": {
+     "file": "us/female/pig.mp3",
+     "text": "pig",
+     "ms": 610,
+     "speech": [
+      60,
+      550
+     ],
+     "check": {
+      "margin": 4.5,
+      "offWord": false,
+      "heard": "p ɛ ɡ",
+      "from": "text@0.9"
+     }
+    },
+    "fool": {
+     "file": "us/female/fool.mp3",
+     "text": "fool",
+     "ms": 580,
+     "speech": [
+      60,
+      520
+     ],
+     "check": {
+      "margin": 7.3,
+      "offWord": false,
+      "heard": "f uː a",
+      "from": "text@1"
+     }
     },
     "pool": {
      "file": "us/female/pool.mp3",
@@ -108,51 +162,177 @@
      "speech": [
       60,
       480
-     ]
+     ],
+     "check": {
+      "margin": 5.9,
+      "offWord": false,
+      "heard": "a p uː l ø ð",
+      "from": "ˈpuːl@1"
+     }
+    },
+    "think": {
+     "file": "us/female/think.mp3",
+     "text": "think",
+     "ms": 560,
+     "speech": [
+      60,
+      500
+     ],
+     "check": {
+      "margin": 4,
+      "offWord": false,
+      "heard": "θ ɪ ŋ k",
+      "from": "text@1"
+     }
+    },
+    "sink": {
+     "file": "us/female/sink.mp3",
+     "text": "sink",
+     "ms": 600,
+     "speech": [
+      60,
+      540
+     ],
+     "check": {
+      "margin": 6.2,
+      "offWord": false,
+      "heard": "s ɪ ŋ k",
+      "from": "text@1"
+     }
+    },
+    "then": {
+     "file": "us/female/then.mp3",
+     "text": "then",
+     "ms": 560,
+     "speech": [
+      60,
+      500
+     ],
+     "check": {
+      "margin": 4.7,
+      "offWord": false,
+      "heard": "ð ɛ n",
+      "from": "text@1"
+     }
+    },
+    "den": {
+     "file": "us/female/den.mp3",
+     "text": "den",
+     "ms": 630,
+     "speech": [
+      60,
+      570
+     ],
+     "check": {
+      "margin": 5.2,
+      "offWord": false,
+      "heard": "d ɛ n",
+      "from": "text@0.9"
+     }
+    },
+    "light": {
+     "file": "us/female/light.mp3",
+     "text": "light",
+     "ms": 590,
+     "speech": [
+      60,
+      530
+     ],
+     "check": {
+      "margin": 8.5,
+      "offWord": false,
+      "heard": "l aɪ t",
+      "from": "text@1"
+     }
+    },
+    "right": {
+     "file": "us/female/right.mp3",
+     "text": "right",
+     "ms": 590,
+     "speech": [
+      60,
+      530
+     ],
+     "check": {
+      "margin": 5.9,
+      "offWord": false,
+      "heard": "ɹ aɪ t",
+      "from": "text@1"
+     }
+    },
+    "sip": {
+     "file": "us/female/sip.mp3",
+     "text": "sip",
+     "ms": 520,
+     "speech": [
+      60,
+      460
+     ],
+     "check": {
+      "margin": 5.9,
+      "offWord": false,
+      "heard": "s eː b a",
+      "from": "text@1"
+     }
+    },
+    "ship": {
+     "file": "us/female/ship.mp3",
+     "text": "ship",
+     "ms": 550,
+     "speech": [
+      60,
+      490
+     ],
+     "check": {
+      "margin": 5.2,
+      "offWord": false,
+      "heard": "ʔ ʃ a b",
+      "from": "ˈʃɪp@1"
+     }
     },
     "phrase-hello": {
      "file": "us/female/phrase-hello.mp3",
      "text": "Hello!",
-     "ms": 610,
+     "ms": 620,
      "speech": [
       60,
-      550
+      560
      ]
     },
     "phrase-thanks": {
      "file": "us/female/phrase-thanks.mp3",
      "text": "Thank you.",
-     "ms": 700,
+     "ms": 720,
      "speech": [
       60,
-      640
+      660
      ]
     },
     "phrase-yes": {
      "file": "us/female/phrase-yes.mp3",
      "text": "Yes.",
-     "ms": 590,
+     "ms": 600,
      "speech": [
       60,
-      530
+      540
      ]
     },
     "phrase-no": {
      "file": "us/female/phrase-no.mp3",
      "text": "No.",
-     "ms": 520,
+     "ms": 540,
      "speech": [
       60,
-      460
+      480
      ]
     },
     "phrase-sorry": {
      "file": "us/female/phrase-sorry.mp3",
      "text": "Sorry.",
-     "ms": 620,
+     "ms": 640,
      "speech": [
       60,
-      560
+      580
      ]
     },
     "phrase-come": {
@@ -167,10 +347,10 @@
     "phrase-great": {
      "file": "us/female/phrase-great.mp3",
      "text": "Great job!",
-     "ms": 880,
+     "ms": 900,
      "speech": [
       60,
-      820
+      840
      ]
     }
    },
@@ -178,154 +358,334 @@
     "vine": {
      "file": "us/male/vine.mp3",
      "text": "vine",
-     "ms": 500,
+     "ms": 550,
      "speech": [
       60,
-      440
-     ]
+      490
+     ],
+     "check": {
+      "margin": 4.6,
+      "offWord": false,
+      "heard": "v aɪ n",
+      "from": "text@1"
+     }
     },
     "wine": {
      "file": "us/male/wine.mp3",
      "text": "wine",
-     "ms": 530,
+     "ms": 540,
      "speech": [
       60,
-      470
-     ]
+      480
+     ],
+     "check": {
+      "margin": 7.1,
+      "offWord": false,
+      "heard": "w aɪ n",
+      "from": "text@1"
+     }
     },
     "vest": {
      "file": "us/male/vest.mp3",
      "text": "vest",
-     "ms": 490,
+     "ms": 550,
      "speech": [
       60,
-      430
-     ]
+      490
+     ],
+     "check": {
+      "margin": 7.3,
+      "offWord": false,
+      "heard": "v a s t i",
+      "from": "text@0.9"
+     }
     },
     "west": {
      "file": "us/male/west.mp3",
      "text": "west",
-     "ms": 550,
+     "ms": 570,
      "speech": [
       60,
-      490
-     ]
+      510
+     ],
+     "check": {
+      "margin": 5.3,
+      "offWord": false,
+      "heard": "w ɛ s t",
+      "from": "text@1"
+     }
     },
     "fan": {
      "file": "us/male/fan.mp3",
      "text": "fan",
-     "ms": 480,
+     "ms": 540,
      "speech": [
       60,
-      420
-     ]
+      480
+     ],
+     "check": {
+      "margin": 4.2,
+      "offWord": false,
+      "heard": "f ɛ n",
+      "from": "text@1"
+     }
     },
     "pan": {
      "file": "us/male/pan.mp3",
      "text": "pan",
-     "ms": 500,
-     "speech": [
-      60,
-      440
-     ]
-    },
-    "fig": {
-     "file": "us/male/fig.mp3",
-     "text": "fig",
-     "ms": 500,
-     "speech": [
-      60,
-      440
-     ]
-    },
-    "pig": {
-     "file": "us/male/pig.mp3",
-     "text": "pig",
      "ms": 520,
      "speech": [
       60,
       460
-     ]
+     ],
+     "check": {
+      "margin": 5.1,
+      "offWord": false,
+      "heard": "p æ n",
+      "from": "text@1"
+     }
+    },
+    "fig": {
+     "file": "us/male/fig.mp3",
+     "text": "fig",
+     "ms": 600,
+     "speech": [
+      60,
+      540
+     ],
+     "check": {
+      "margin": 4.3,
+      "offWord": false,
+      "heard": "f e ɡ a",
+      "from": "text@0.9"
+     }
+    },
+    "pig": {
+     "file": "us/male/pig.mp3",
+     "text": "pig",
+     "ms": 620,
+     "speech": [
+      60,
+      560
+     ],
+     "check": {
+      "margin": 4.4,
+      "offWord": false,
+      "heard": "p eː ɡ",
+      "from": "text@0.8"
+     }
     },
     "fool": {
      "file": "us/male/fool.mp3",
      "text": "fool",
-     "ms": 500,
+     "ms": 540,
      "speech": [
       60,
-      440
-     ]
+      480
+     ],
+     "check": {
+      "margin": 4.9,
+      "offWord": false,
+      "heard": "f ʉ ɑ",
+      "from": "text@1"
+     }
     },
     "pool": {
      "file": "us/male/pool.mp3",
      "text": "pool",
+     "ms": 530,
+     "speech": [
+      60,
+      470
+     ],
+     "check": {
+      "margin": 4.6,
+      "offWord": false,
+      "heard": "p uː ɑ",
+      "from": "text@1"
+     }
+    },
+    "think": {
+     "file": "us/male/think.mp3",
+     "text": "think",
+     "ms": 600,
+     "speech": [
+      60,
+      540
+     ],
+     "check": {
+      "margin": 3.2,
+      "offWord": false,
+      "heard": "a ð ɪ ŋ k",
+      "from": "ˈθɪŋk@1"
+     }
+    },
+    "sink": {
+     "file": "us/male/sink.mp3",
+     "text": "sink",
+     "ms": 520,
+     "speech": [
+      60,
+      460
+     ],
+     "check": {
+      "margin": 4.7,
+      "offWord": false,
+      "heard": "s ɪ ŋ k",
+      "from": "text@1"
+     }
+    },
+    "then": {
+     "file": "us/male/then.mp3",
+     "text": "then",
+     "ms": 540,
+     "speech": [
+      60,
+      480
+     ],
+     "check": {
+      "margin": 5.3,
+      "offWord": false,
+      "heard": "ɔ ð ɛ n",
+      "from": "ˈðɛn@1"
+     }
+    },
+    "den": {
+     "file": "us/male/den.mp3",
+     "text": "den",
+     "ms": 470,
+     "speech": [
+      60,
+      410
+     ],
+     "check": {
+      "margin": 5.2,
+      "offWord": false,
+      "heard": "d ɛ n",
+      "from": "text@1"
+     }
+    },
+    "light": {
+     "file": "us/male/light.mp3",
+     "text": "light",
+     "ms": 560,
+     "speech": [
+      60,
+      500
+     ],
+     "check": {
+      "margin": 7.7,
+      "offWord": false,
+      "heard": "l aɪ t",
+      "from": "text@1"
+     }
+    },
+    "right": {
+     "file": "us/male/right.mp3",
+     "text": "right",
+     "ms": 580,
+     "speech": [
+      60,
+      520
+     ],
+     "check": {
+      "margin": 6.1,
+      "offWord": false,
+      "heard": "ɹ aɪ t",
+      "from": "text@1"
+     }
+    },
+    "sip": {
+     "file": "us/male/sip.mp3",
+     "text": "sip",
+     "ms": 460,
+     "speech": [
+      60,
+      400
+     ],
+     "check": {
+      "margin": 6.7,
+      "offWord": false,
+      "heard": "s iɛ5 p ə1",
+      "from": "text@1"
+     }
+    },
+    "ship": {
+     "file": "us/male/ship.mp3",
+     "text": "ship",
      "ms": 510,
      "speech": [
       60,
       450
-     ]
+     ],
+     "check": {
+      "margin": 4.8,
+      "offWord": false,
+      "heard": "i ʃ eː b",
+      "from": "ˈʃɪp@1"
+     }
     },
     "phrase-hello": {
      "file": "us/male/phrase-hello.mp3",
      "text": "Hello!",
-     "ms": 550,
+     "ms": 590,
      "speech": [
       60,
-      490
+      530
      ]
     },
     "phrase-thanks": {
      "file": "us/male/phrase-thanks.mp3",
      "text": "Thank you.",
-     "ms": 670,
+     "ms": 710,
      "speech": [
       60,
-      610
+      650
      ]
     },
     "phrase-yes": {
      "file": "us/male/phrase-yes.mp3",
      "text": "Yes.",
-     "ms": 510,
+     "ms": 540,
      "speech": [
       60,
-      450
+      480
      ]
     },
     "phrase-no": {
      "file": "us/male/phrase-no.mp3",
      "text": "No.",
-     "ms": 520,
+     "ms": 550,
      "speech": [
       60,
-      460
+      490
      ]
     },
     "phrase-sorry": {
      "file": "us/male/phrase-sorry.mp3",
      "text": "Sorry.",
-     "ms": 630,
+     "ms": 650,
      "speech": [
       60,
-      570
+      590
      ]
     },
     "phrase-come": {
      "file": "us/male/phrase-come.mp3",
      "text": "Come here, please.",
-     "ms": 980,
+     "ms": 1010,
      "speech": [
       60,
-      920
+      950
      ]
     },
     "phrase-great": {
      "file": "us/male/phrase-great.mp3",
      "text": "Great job!",
-     "ms": 790,
+     "ms": 830,
      "speech": [
       60,
-      730
+      770
      ]
     }
    }
@@ -335,20 +695,32 @@
     "vine": {
      "file": "uk/female/vine.mp3",
      "text": "vine",
-     "ms": 550,
+     "ms": 610,
      "speech": [
       60,
-      490
-     ]
+      550
+     ],
+     "check": {
+      "margin": 8,
+      "offWord": false,
+      "heard": "v aɪ n",
+      "from": "text@1"
+     }
     },
     "wine": {
      "file": "uk/female/wine.mp3",
      "text": "wine",
-     "ms": 550,
+     "ms": 630,
      "speech": [
       60,
-      490
-     ]
+      570
+     ],
+     "check": {
+      "margin": 4.3,
+      "offWord": false,
+      "heard": "d w aɪ n",
+      "from": "text@0.9"
+     }
     },
     "vest": {
      "file": "uk/female/vest.mp3",
@@ -356,8 +728,14 @@
      "ms": 630,
      "speech": [
       60,
-      580
-     ]
+      590
+     ],
+     "check": {
+      "margin": 10,
+      "offWord": false,
+      "heard": "v ɛ s t ə",
+      "from": "text@1"
+     }
     },
     "west": {
      "file": "uk/female/west.mp3",
@@ -366,7 +744,13 @@
      "speech": [
       60,
       530
-     ]
+     ],
+     "check": {
+      "margin": 5.4,
+      "offWord": false,
+      "heard": "w ɛ s t",
+      "from": "text@1"
+     }
     },
     "fan": {
      "file": "uk/female/fan.mp3",
@@ -375,114 +759,270 @@
      "speech": [
       60,
       480
-     ]
+     ],
+     "check": {
+      "margin": 4.9,
+      "offWord": false,
+      "heard": "s a n",
+      "from": "text@1"
+     }
     },
     "pan": {
      "file": "uk/female/pan.mp3",
      "text": "pan",
-     "ms": 530,
+     "ms": 600,
      "speech": [
       60,
-      470
-     ]
+      540
+     ],
+     "check": {
+      "margin": 5.3,
+      "offWord": false,
+      "heard": "p a n",
+      "from": "text@0.9"
+     }
     },
     "fig": {
      "file": "uk/female/fig.mp3",
      "text": "fig",
-     "ms": 510,
+     "ms": 520,
      "speech": [
       60,
-      450
-     ]
+      460
+     ],
+     "check": {
+      "margin": 6.3,
+      "offWord": false,
+      "heard": "f eː ɡ ə",
+      "from": "text@1"
+     }
     },
     "pig": {
      "file": "uk/female/pig.mp3",
      "text": "pig",
-     "ms": 510,
-     "speech": [
-      60,
-      450
-     ]
-    },
-    "fool": {
-     "file": "uk/female/fool.mp3",
-     "text": "fool",
      "ms": 590,
      "speech": [
       60,
       530
-     ]
+     ],
+     "check": {
+      "margin": 5.3,
+      "offWord": false,
+      "heard": "p ɛ ɡ",
+      "from": "text@0.9"
+     }
+    },
+    "fool": {
+     "file": "uk/female/fool.mp3",
+     "text": "fool",
+     "ms": 580,
+     "speech": [
+      60,
+      520
+     ],
+     "check": {
+      "margin": 6.3,
+      "offWord": false,
+      "heard": "ɛ f uː l",
+      "from": "ˈfuːl@1"
+     }
     },
     "pool": {
      "file": "uk/female/pool.mp3",
      "text": "pool",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ],
+     "check": {
+      "margin": 6.4,
+      "offWord": false,
+      "heard": "ɛ n p uɨ ø l",
+      "from": "text@0.8"
+     }
+    },
+    "think": {
+     "file": "uk/female/think.mp3",
+     "text": "think",
+     "ms": 650,
+     "speech": [
+      60,
+      590
+     ],
+     "check": {
+      "margin": 2.3,
+      "offWord": false,
+      "heard": "a θ ɪ ŋ k",
+      "from": "ˈθɪŋk@1"
+     }
+    },
+    "sink": {
+     "file": "uk/female/sink.mp3",
+     "text": "sink",
+     "ms": 550,
+     "speech": [
+      60,
+      490
+     ],
+     "check": {
+      "margin": 5.6,
+      "offWord": false,
+      "heard": "s ɪ ŋ k",
+      "from": "text@1"
+     }
+    },
+    "then": {
+     "file": "uk/female/then.mp3",
+     "text": "then",
+     "ms": 505,
+     "speech": [
+      60,
+      450
+     ],
+     "check": {
+      "margin": 4.6,
+      "offWord": false,
+      "heard": "ð ɛ n",
+      "from": "ðɛn@1"
+     }
+    },
+    "den": {
+     "file": "uk/female/den.mp3",
+     "text": "den",
      "ms": 570,
      "speech": [
       60,
       510
-     ]
+     ],
+     "check": {
+      "margin": 5.8,
+      "offWord": false,
+      "heard": "d ɛ n",
+      "from": "text@1"
+     }
+    },
+    "light": {
+     "file": "uk/female/light.mp3",
+     "text": "light",
+     "ms": 610,
+     "speech": [
+      60,
+      550
+     ],
+     "check": {
+      "margin": 9.1,
+      "offWord": false,
+      "heard": "l aɪ t",
+      "from": "text@1"
+     }
+    },
+    "right": {
+     "file": "uk/female/right.mp3",
+     "text": "right",
+     "ms": 590,
+     "speech": [
+      60,
+      530
+     ],
+     "check": {
+      "margin": 6,
+      "offWord": false,
+      "heard": "ɹ aɪ t",
+      "from": "text@1"
+     }
+    },
+    "sip": {
+     "file": "uk/female/sip.mp3",
+     "text": "sip",
+     "ms": 480,
+     "speech": [
+      60,
+      470
+     ],
+     "check": {
+      "margin": 6.8,
+      "offWord": false,
+      "heard": "ə s eː p ə",
+      "from": "text@1"
+     }
+    },
+    "ship": {
+     "file": "uk/female/ship.mp3",
+     "text": "ship",
+     "ms": 650,
+     "speech": [
+      60,
+      590
+     ],
+     "check": {
+      "margin": 3.8,
+      "offWord": false,
+      "heard": "ɐ ʃ ɪ p",
+      "from": "text@0.8"
+     }
     },
     "phrase-hello": {
      "file": "uk/female/phrase-hello.mp3",
      "text": "Hello!",
-     "ms": 690,
+     "ms": 710,
      "speech": [
       60,
-      630
+      650
      ]
     },
     "phrase-thanks": {
      "file": "uk/female/phrase-thanks.mp3",
      "text": "Thank you.",
-     "ms": 780,
+     "ms": 830,
      "speech": [
       60,
-      720
+      770
      ]
     },
     "phrase-yes": {
      "file": "uk/female/phrase-yes.mp3",
      "text": "Yes.",
-     "ms": 570,
-     "speech": [
-      60,
-      510
-     ]
-    },
-    "phrase-no": {
-     "file": "uk/female/phrase-no.mp3",
-     "text": "No.",
      "ms": 610,
      "speech": [
       60,
       550
      ]
     },
+    "phrase-no": {
+     "file": "uk/female/phrase-no.mp3",
+     "text": "No.",
+     "ms": 870,
+     "speech": [
+      60,
+      810
+     ]
+    },
     "phrase-sorry": {
      "file": "uk/female/phrase-sorry.mp3",
      "text": "Sorry.",
-     "ms": 640,
+     "ms": 680,
      "speech": [
       60,
-      580
+      620
      ]
     },
     "phrase-come": {
      "file": "uk/female/phrase-come.mp3",
      "text": "Come here, please.",
-     "ms": 1210,
+     "ms": 1230,
      "speech": [
       60,
-      1150
+      1170
      ]
     },
     "phrase-great": {
      "file": "uk/female/phrase-great.mp3",
      "text": "Great job!",
-     "ms": 1030,
+     "ms": 1050,
      "speech": [
       60,
-      970
+      990
      ]
     }
    },
@@ -490,154 +1030,319 @@
     "vine": {
      "file": "uk/male/vine.mp3",
      "text": "vine",
-     "ms": 750,
+     "ms": 760,
      "speech": [
       60,
-      690
-     ]
+      700
+     ],
+     "check": {
+      "margin": 8.3,
+      "offWord": false,
+      "heard": "v aɪ n",
+      "from": "text@1"
+     }
     },
     "wine": {
      "file": "uk/male/wine.mp3",
      "text": "wine",
+     "ms": 810,
+     "speech": [
+      60,
+      750
+     ],
+     "check": {
+      "margin": 4.1,
+      "offWord": false,
+      "heard": "w aɪ n",
+      "from": "text@1"
+     }
+    },
+    "vest": {
+     "file": "uk/male/vest.mp3",
+     "text": "vest",
+     "ms": 660,
+     "speech": [
+      60,
+      600
+     ],
+     "check": {
+      "margin": 9.7,
+      "offWord": false,
+      "heard": "v ɛ s t i",
+      "from": "text@1"
+     }
+    },
+    "west": {
+     "file": "uk/male/west.mp3",
+     "text": "west",
+     "ms": 640,
+     "speech": [
+      60,
+      580
+     ],
+     "check": {
+      "margin": 6.4,
+      "offWord": false,
+      "heard": "w ɛ s t",
+      "from": "text@1"
+     }
+    },
+    "fan": {
+     "file": "uk/male/fan.mp3",
+     "text": "fan",
+     "ms": 700,
+     "speech": [
+      60,
+      640
+     ],
+     "check": {
+      "margin": 7.5,
+      "offWord": false,
+      "heard": "f a n n i",
+      "from": "text@1"
+     }
+    },
+    "pan": {
+     "file": "uk/male/pan.mp3",
+     "text": "pan",
+     "ms": 810,
+     "speech": [
+      60,
+      750
+     ],
+     "check": {
+      "margin": 4.4,
+      "offWord": false,
+      "heard": "p æ m i",
+      "from": "text@0.9"
+     }
+    },
+    "fig": {
+     "file": "uk/male/fig.mp3",
+     "text": "fig",
+     "ms": 700,
+     "speech": [
+      60,
+      640
+     ],
+     "check": {
+      "margin": 7.1,
+      "offWord": false,
+      "heard": "f ei5 ɡ ə n",
+      "from": "text@1"
+     }
+    },
+    "pig": {
+     "file": "uk/male/pig.mp3",
+     "text": "pig",
+     "ms": 660,
+     "speech": [
+      60,
+      600
+     ],
+     "check": {
+      "margin": 4.8,
+      "offWord": false,
+      "heard": "e ɡ i",
+      "from": "text@1"
+     }
+    },
+    "fool": {
+     "file": "uk/male/fool.mp3",
+     "text": "fool",
+     "ms": 810,
+     "speech": [
+      60,
+      750
+     ],
+     "check": {
+      "margin": 7,
+      "offWord": false,
+      "heard": "f ʉ l ə r",
+      "from": "text@1"
+     }
+    },
+    "pool": {
+     "file": "uk/male/pool.mp3",
+     "text": "pool",
+     "ms": 960,
+     "speech": [
+      60,
+      900
+     ],
+     "check": {
+      "margin": 4.4,
+      "offWord": false,
+      "heard": "p ʉ l ʌ",
+      "from": "text@0.8"
+     }
+    },
+    "think": {
+     "file": "uk/male/think.mp3",
+     "text": "think",
+     "ms": 750,
+     "speech": [
+      60,
+      690
+     ],
+     "check": {
+      "margin": 4.3,
+      "offWord": false,
+      "heard": "ɑː θ ɪ ŋ k",
+      "from": "ˈθɪŋk@1"
+     }
+    },
+    "sink": {
+     "file": "uk/male/sink.mp3",
+     "text": "sink",
+     "ms": 590,
+     "speech": [
+      60,
+      530
+     ],
+     "check": {
+      "margin": 4.8,
+      "offWord": false,
+      "heard": "z ɪ ŋ k",
+      "from": "text@1"
+     }
+    },
+    "den": {
+     "file": "uk/male/den.mp3",
+     "text": "den",
+     "ms": 730,
+     "speech": [
+      60,
+      670
+     ],
+     "check": {
+      "margin": 5,
+      "offWord": false,
+      "heard": "tɕ iɛ5 n m ʉ",
+      "from": "text@1"
+     }
+    },
+    "light": {
+     "file": "uk/male/light.mp3",
+     "text": "light",
+     "ms": 740,
+     "speech": [
+      60,
+      680
+     ],
+     "check": {
+      "margin": 8.6,
+      "offWord": false,
+      "heard": "l aɪ t ɚ",
+      "from": "text@1"
+     }
+    },
+    "right": {
+     "file": "uk/male/right.mp3",
+     "text": "right",
+     "ms": 730,
+     "speech": [
+      60,
+      670
+     ],
+     "check": {
+      "margin": 5.2,
+      "offWord": false,
+      "heard": "ɹ aɪ t ɚ",
+      "from": "text@1"
+     }
+    },
+    "sip": {
+     "file": "uk/male/sip.mp3",
+     "text": "sip",
+     "ms": 760,
+     "speech": [
+      60,
+      700
+     ],
+     "check": {
+      "margin": 4.1,
+      "offWord": false,
+      "heard": "a l u s e p e",
+      "from": "ˈsɪp@1"
+     }
+    },
+    "ship": {
+     "file": "uk/male/ship.mp3",
+     "text": "ship",
+     "ms": 660,
+     "speech": [
+      60,
+      600
+     ],
+     "check": {
+      "margin": 3.2,
+      "offWord": false,
+      "heard": "ɔ ʃ eː b",
+      "from": "text@0.8"
+     }
+    },
+    "phrase-hello": {
+     "file": "uk/male/phrase-hello.mp3",
+     "text": "Hello!",
+     "ms": 900,
+     "speech": [
+      60,
+      840
+     ]
+    },
+    "phrase-thanks": {
+     "file": "uk/male/phrase-thanks.mp3",
+     "text": "Thank you.",
+     "ms": 970,
+     "speech": [
+      60,
+      910
+     ]
+    },
+    "phrase-yes": {
+     "file": "uk/male/phrase-yes.mp3",
+     "text": "Yes.",
+     "ms": 770,
+     "speech": [
+      60,
+      710
+     ]
+    },
+    "phrase-no": {
+     "file": "uk/male/phrase-no.mp3",
+     "text": "No.",
+     "ms": 710,
+     "speech": [
+      60,
+      650
+     ]
+    },
+    "phrase-sorry": {
+     "file": "uk/male/phrase-sorry.mp3",
+     "text": "Sorry.",
      "ms": 790,
      "speech": [
       60,
       730
      ]
     },
-    "vest": {
-     "file": "uk/male/vest.mp3",
-     "text": "vest",
-     "ms": 650,
-     "speech": [
-      60,
-      590
-     ]
-    },
-    "west": {
-     "file": "uk/male/west.mp3",
-     "text": "west",
-     "ms": 610,
-     "speech": [
-      60,
-      550
-     ]
-    },
-    "fan": {
-     "file": "uk/male/fan.mp3",
-     "text": "fan",
-     "ms": 680,
-     "speech": [
-      60,
-      620
-     ]
-    },
-    "pan": {
-     "file": "uk/male/pan.mp3",
-     "text": "pan",
-     "ms": 720,
-     "speech": [
-      60,
-      660
-     ]
-    },
-    "fig": {
-     "file": "uk/male/fig.mp3",
-     "text": "fig",
-     "ms": 680,
-     "speech": [
-      60,
-      620
-     ]
-    },
-    "pig": {
-     "file": "uk/male/pig.mp3",
-     "text": "pig",
-     "ms": 650,
-     "speech": [
-      60,
-      590
-     ]
-    },
-    "fool": {
-     "file": "uk/male/fool.mp3",
-     "text": "fool",
-     "ms": 740,
-     "speech": [
-      60,
-      680
-     ]
-    },
-    "pool": {
-     "file": "uk/male/pool.mp3",
-     "text": "pool",
-     "ms": 730,
-     "speech": [
-      60,
-      670
-     ]
-    },
-    "phrase-hello": {
-     "file": "uk/male/phrase-hello.mp3",
-     "text": "Hello!",
-     "ms": 850,
-     "speech": [
-      60,
-      790
-     ]
-    },
-    "phrase-thanks": {
-     "file": "uk/male/phrase-thanks.mp3",
-     "text": "Thank you.",
-     "ms": 920,
-     "speech": [
-      60,
-      860
-     ]
-    },
-    "phrase-yes": {
-     "file": "uk/male/phrase-yes.mp3",
-     "text": "Yes.",
-     "ms": 750,
-     "speech": [
-      60,
-      690
-     ]
-    },
-    "phrase-no": {
-     "file": "uk/male/phrase-no.mp3",
-     "text": "No.",
-     "ms": 700,
-     "speech": [
-      60,
-      640
-     ]
-    },
-    "phrase-sorry": {
-     "file": "uk/male/phrase-sorry.mp3",
-     "text": "Sorry.",
-     "ms": 760,
-     "speech": [
-      60,
-      700
-     ]
-    },
     "phrase-come": {
      "file": "uk/male/phrase-come.mp3",
      "text": "Come here, please.",
-     "ms": 1420,
+     "ms": 1440,
      "speech": [
       60,
-      1360
+      1380
      ]
     },
     "phrase-great": {
      "file": "uk/male/phrase-great.mp3",
      "text": "Great job!",
-     "ms": 1050,
+     "ms": 1070,
      "speech": [
       60,
-      990
+      1010
      ]
     }
    }
@@ -647,20 +1352,32 @@
     "vine": {
      "file": "in/female/vine.mp3",
      "text": "vine",
-     "ms": 750,
+     "ms": 770,
      "speech": [
       60,
-      690
-     ]
+      710
+     ],
+     "check": {
+      "margin": 8.2,
+      "offWord": false,
+      "heard": "v aɪ n l",
+      "from": "text@1"
+     }
     },
     "wine": {
      "file": "in/female/wine.mp3",
      "text": "wine",
-     "ms": 760,
+     "ms": 780,
      "speech": [
       60,
-      700
-     ]
+      720
+     ],
+     "check": {
+      "margin": 4.9,
+      "offWord": false,
+      "heard": "aː n",
+      "from": "text@1"
+     }
     },
     "vest": {
      "file": "in/female/vest.mp3",
@@ -669,123 +1386,291 @@
      "speech": [
       60,
       650
-     ]
+     ],
+     "check": {
+      "margin": 8.7,
+      "offWord": false,
+      "heard": "v ɛ s t",
+      "from": "text@1"
+     }
     },
     "west": {
      "file": "in/female/west.mp3",
      "text": "west",
-     "ms": 760,
+     "ms": 990,
      "speech": [
       60,
-      700
-     ]
+      930
+     ],
+     "check": {
+      "margin": 4.5,
+      "offWord": false,
+      "heard": "uː a s t a",
+      "from": "text@0.8"
+     }
     },
     "fan": {
      "file": "in/female/fan.mp3",
      "text": "fan",
-     "ms": 690,
+     "ms": 740,
      "speech": [
       60,
-      630
-     ]
+      680
+     ],
+     "check": {
+      "margin": 7.4,
+      "offWord": false,
+      "heard": "f aː n l",
+      "from": "text@1"
+     }
     },
     "pan": {
      "file": "in/female/pan.mp3",
      "text": "pan",
-     "ms": 620,
-     "speech": [
-      60,
-      560
-     ]
-    },
-    "fig": {
-     "file": "in/female/fig.mp3",
-     "text": "fig",
-     "ms": 610,
-     "speech": [
-      60,
-      550
-     ]
-    },
-    "pig": {
-     "file": "in/female/pig.mp3",
-     "text": "pig",
      "ms": 680,
      "speech": [
       60,
       620
-     ]
+     ],
+     "check": {
+      "margin": 4.6,
+      "offWord": false,
+      "heard": "b aː n n ʉ",
+      "from": "text@1"
+     }
+    },
+    "fig": {
+     "file": "in/female/fig.mp3",
+     "text": "fig",
+     "ms": 700,
+     "speech": [
+      60,
+      640
+     ],
+     "check": {
+      "margin": 7.4,
+      "offWord": false,
+      "heard": "f eː ɡ a",
+      "from": "text@1"
+     }
+    },
+    "pig": {
+     "file": "in/female/pig.mp3",
+     "text": "pig",
+     "ms": 800,
+     "speech": [
+      60,
+      740
+     ],
+     "check": {
+      "margin": 4.8,
+      "offWord": false,
+      "heard": "p i ɡ ʌ",
+      "from": "text@0.9"
+     }
     },
     "fool": {
      "file": "in/female/fool.mp3",
      "text": "fool",
-     "ms": 720,
+     "ms": 800,
      "speech": [
       60,
-      660
-     ]
+      740
+     ],
+     "check": {
+      "margin": 7.5,
+      "offWord": false,
+      "heard": "f u5 l iɛ5",
+      "from": "text@1"
+     }
     },
     "pool": {
      "file": "in/female/pool.mp3",
      "text": "pool",
+     "ms": 760,
+     "speech": [
+      60,
+      700
+     ],
+     "check": {
+      "margin": 4.1,
+      "offWord": false,
+      "heard": "p uː l",
+      "from": "text@1"
+     }
+    },
+    "think": {
+     "file": "in/female/think.mp3",
+     "text": "think",
+     "ms": 770,
+     "speech": [
+      60,
+      710
+     ],
+     "check": {
+      "margin": 3.3,
+      "offWord": false,
+      "heard": "j a θ i n k a",
+      "from": "ˈθɪŋk@1"
+     }
+    },
+    "sink": {
+     "file": "in/female/sink.mp3",
+     "text": "sink",
      "ms": 730,
      "speech": [
       60,
       670
-     ]
+     ],
+     "check": {
+      "margin": 5.7,
+      "offWord": false,
+      "heard": "s iɛ5 ŋ k ə1",
+      "from": "text@1"
+     }
+    },
+    "then": {
+     "file": "in/female/then.mp3",
+     "text": "then",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ],
+     "check": {
+      "margin": 3.9,
+      "offWord": false,
+      "heard": "ð aː n",
+      "from": "ðɛn@1"
+     }
+    },
+    "den": {
+     "file": "in/female/den.mp3",
+     "text": "den",
+     "ms": 720,
+     "speech": [
+      60,
+      660
+     ],
+     "check": {
+      "margin": 4.1,
+      "offWord": false,
+      "heard": "d ɛ n",
+      "from": "text@1"
+     }
+    },
+    "light": {
+     "file": "in/female/light.mp3",
+     "text": "light",
+     "ms": 740,
+     "speech": [
+      60,
+      680
+     ],
+     "check": {
+      "margin": 8.6,
+      "offWord": false,
+      "heard": "l aɪ t",
+      "from": "text@1"
+     }
+    },
+    "right": {
+     "file": "in/female/right.mp3",
+     "text": "right",
+     "ms": 710,
+     "speech": [
+      60,
+      650
+     ],
+     "check": {
+      "margin": 5.8,
+      "offWord": false,
+      "heard": "ɹ aɪ d",
+      "from": "text@1"
+     }
+    },
+    "sip": {
+     "file": "in/female/sip.mp3",
+     "text": "sip",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ],
+     "check": {
+      "margin": 5.2,
+      "offWord": false,
+      "heard": "s iɛ5 p ə1",
+      "from": "text@1"
+     }
+    },
+    "ship": {
+     "file": "in/female/ship.mp3",
+     "text": "ship",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ],
+     "check": {
+      "margin": 4,
+      "offWord": false,
+      "heard": "a ʃ a b a",
+      "from": "ˈʃɪp@1"
+     }
     },
     "phrase-hello": {
      "file": "in/female/phrase-hello.mp3",
      "text": "Hello!",
+     "ms": 810,
+     "speech": [
+      60,
+      750
+     ]
+    },
+    "phrase-thanks": {
+     "file": "in/female/phrase-thanks.mp3",
+     "text": "Thank you.",
      "ms": 790,
      "speech": [
       60,
       730
      ]
     },
-    "phrase-thanks": {
-     "file": "in/female/phrase-thanks.mp3",
-     "text": "Thank you.",
+    "phrase-yes": {
+     "file": "in/female/phrase-yes.mp3",
+     "text": "Yes.",
      "ms": 760,
      "speech": [
       60,
       700
      ]
     },
-    "phrase-yes": {
-     "file": "in/female/phrase-yes.mp3",
-     "text": "Yes.",
-     "ms": 750,
-     "speech": [
-      60,
-      690
-     ]
-    },
     "phrase-no": {
      "file": "in/female/phrase-no.mp3",
      "text": "No.",
-     "ms": 680,
+     "ms": 690,
      "speech": [
       60,
-      620
+      630
      ]
     },
     "phrase-sorry": {
      "file": "in/female/phrase-sorry.mp3",
      "text": "Sorry.",
-     "ms": 780,
+     "ms": 800,
      "speech": [
       60,
-      720
+      740
      ]
     },
     "phrase-come": {
      "file": "in/female/phrase-come.mp3",
      "text": "Come here, please.",
-     "ms": 1190,
+     "ms": 1220,
      "speech": [
       60,
-      1130
+      1160
      ]
     },
     "phrase-great": {
@@ -806,52 +1691,88 @@
      "speech": [
       60,
       650
-     ]
+     ],
+     "check": {
+      "margin": 8,
+      "offWord": false,
+      "heard": "v aɪ n",
+      "from": "text@1"
+     }
     },
     "wine": {
      "file": "in/male/wine.mp3",
      "text": "wine",
-     "ms": 750,
+     "ms": 770,
      "speech": [
       60,
-      690
-     ]
+      710
+     ],
+     "check": {
+      "margin": 4.9,
+      "offWord": false,
+      "heard": "w aː n d",
+      "from": "text@1"
+     }
     },
     "vest": {
      "file": "in/male/vest.mp3",
      "text": "vest",
-     "ms": 680,
+     "ms": 750,
      "speech": [
       60,
-      620
-     ]
+      690
+     ],
+     "check": {
+      "margin": 6.4,
+      "offWord": false,
+      "heard": "v eː s t a",
+      "from": "text@1"
+     }
     },
     "west": {
      "file": "in/male/west.mp3",
      "text": "west",
-     "ms": 710,
+     "ms": 840,
      "speech": [
       60,
-      650
-     ]
+      780
+     ],
+     "check": {
+      "margin": 4.4,
+      "offWord": false,
+      "heard": "uː a s d a",
+      "from": "text@0.9"
+     }
     },
     "fan": {
      "file": "in/male/fan.mp3",
      "text": "fan",
-     "ms": 660,
+     "ms": 680,
      "speech": [
       60,
-      600
-     ]
+      620
+     ],
+     "check": {
+      "margin": 4.3,
+      "offWord": false,
+      "heard": "v ɛ n",
+      "from": "text@1"
+     }
     },
     "pan": {
      "file": "in/male/pan.mp3",
      "text": "pan",
-     "ms": 650,
+     "ms": 750,
      "speech": [
       60,
-      590
-     ]
+      690
+     ],
+     "check": {
+      "margin": 7,
+      "offWord": false,
+      "heard": "p ai5 n d",
+      "from": "text@0.9"
+     }
     },
     "fig": {
      "file": "in/male/fig.mp3",
@@ -860,34 +1781,163 @@
      "speech": [
       60,
       590
-     ]
+     ],
+     "check": {
+      "margin": 5,
+      "offWord": false,
+      "heard": "v eː ɡ",
+      "from": "text@1"
+     }
     },
     "pig": {
      "file": "in/male/pig.mp3",
      "text": "pig",
-     "ms": 590,
+     "ms": 690,
      "speech": [
       60,
-      530
-     ]
+      630
+     ],
+     "check": {
+      "margin": 5.1,
+      "offWord": false,
+      "heard": "b i ɡ",
+      "from": "text@0.9"
+     }
     },
     "fool": {
      "file": "in/male/fool.mp3",
      "text": "fool",
-     "ms": 670,
+     "ms": 710,
      "speech": [
       60,
-      610
-     ]
+      650
+     ],
+     "check": {
+      "margin": 5.4,
+      "offWord": false,
+      "heard": "f uː l a",
+      "from": "text@1"
+     }
     },
     "pool": {
      "file": "in/male/pool.mp3",
      "text": "pool",
-     "ms": 580,
+     "ms": 620,
      "speech": [
       60,
-      520
-     ]
+      560
+     ],
+     "check": {
+      "margin": 4.2,
+      "offWord": false,
+      "heard": "b uː l eː",
+      "from": "text@1"
+     }
+    },
+    "think": {
+     "file": "in/male/think.mp3",
+     "text": "think",
+     "ms": 710,
+     "speech": [
+      60,
+      650
+     ],
+     "check": {
+      "margin": 4.7,
+      "offWord": false,
+      "heard": "a θ ɪ ŋ k",
+      "from": "ˈθɪŋk@1"
+     }
+    },
+    "sink": {
+     "file": "in/male/sink.mp3",
+     "text": "sink",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ],
+     "check": {
+      "margin": 4.6,
+      "offWord": false,
+      "heard": "s iɛ5 ŋ k ə1",
+      "from": "text@1"
+     }
+    },
+    "den": {
+     "file": "in/male/den.mp3",
+     "text": "den",
+     "ms": 690,
+     "speech": [
+      60,
+      630
+     ],
+     "check": {
+      "margin": 4.5,
+      "offWord": false,
+      "heard": "d e n",
+      "from": "text@1"
+     }
+    },
+    "light": {
+     "file": "in/male/light.mp3",
+     "text": "light",
+     "ms": 680,
+     "speech": [
+      60,
+      620
+     ],
+     "check": {
+      "margin": 7.9,
+      "offWord": false,
+      "heard": "l aɪ t",
+      "from": "text@1"
+     }
+    },
+    "right": {
+     "file": "in/male/right.mp3",
+     "text": "right",
+     "ms": 720,
+     "speech": [
+      60,
+      660
+     ],
+     "check": {
+      "margin": 6.9,
+      "offWord": false,
+      "heard": "ɹ aɪ t",
+      "from": "text@1"
+     }
+    },
+    "sip": {
+     "file": "in/male/sip.mp3",
+     "text": "sip",
+     "ms": 570,
+     "speech": [
+      60,
+      510
+     ],
+     "check": {
+      "margin": 6.2,
+      "offWord": false,
+      "heard": "a s b a",
+      "from": "text@1"
+     }
+    },
+    "ship": {
+     "file": "in/male/ship.mp3",
+     "text": "ship",
+     "ms": 610,
+     "speech": [
+      60,
+      550
+     ],
+     "check": {
+      "margin": 2,
+      "offWord": false,
+      "heard": "a ʃ i l b",
+      "from": "ˈʃɪp@1"
+     }
     },
     "phrase-hello": {
      "file": "in/male/phrase-hello.mp3",
@@ -901,55 +1951,55 @@
     "phrase-thanks": {
      "file": "in/male/phrase-thanks.mp3",
      "text": "Thank you.",
-     "ms": 810,
+     "ms": 840,
      "speech": [
       60,
-      750
+      780
      ]
     },
     "phrase-yes": {
      "file": "in/male/phrase-yes.mp3",
      "text": "Yes.",
-     "ms": 610,
+     "ms": 650,
      "speech": [
       60,
-      550
+      590
      ]
     },
     "phrase-no": {
      "file": "in/male/phrase-no.mp3",
      "text": "No.",
-     "ms": 620,
+     "ms": 640,
      "speech": [
       60,
-      560
+      580
      ]
     },
     "phrase-sorry": {
      "file": "in/male/phrase-sorry.mp3",
      "text": "Sorry.",
-     "ms": 750,
+     "ms": 770,
      "speech": [
       60,
-      690
+      710
      ]
     },
     "phrase-come": {
      "file": "in/male/phrase-come.mp3",
      "text": "Come here, please.",
-     "ms": 1160,
+     "ms": 1170,
      "speech": [
       60,
-      1100
+      1110
      ]
     },
     "phrase-great": {
      "file": "in/male/phrase-great.mp3",
      "text": "Great job!",
-     "ms": 1040,
+     "ms": 1060,
      "speech": [
       60,
-      980
+      1000
      ]
     }
    }
@@ -970,55 +2020,55 @@
     "thanks": {
      "file": "native/india/female/thanks.mp3",
      "text": "Dhanyavaad",
-     "ms": 1060,
+     "ms": 1100,
      "speech": [
       60,
-      1000
+      1040
      ]
     },
     "yes": {
      "file": "native/india/female/yes.mp3",
      "text": "Hān jī",
-     "ms": 980,
+     "ms": 1000,
      "speech": [
       60,
-      920
+      940
      ]
     },
     "no": {
      "file": "native/india/female/no.mp3",
      "text": "Nahīn",
-     "ms": 740,
+     "ms": 770,
      "speech": [
       60,
-      680
+      710
      ]
     },
     "sorry": {
      "file": "native/india/female/sorry.mp3",
      "text": "Māf kījiye",
-     "ms": 1250,
+     "ms": 1270,
      "speech": [
       60,
-      1190
+      1210
      ]
     },
     "come": {
      "file": "native/india/female/come.mp3",
      "text": "Āiye",
-     "ms": 790,
+     "ms": 810,
      "speech": [
       60,
-      730
+      750
      ]
     },
     "great": {
      "file": "native/india/female/great.mp3",
      "text": "Bahut baṛhiyā",
-     "ms": 1240,
+     "ms": 1250,
      "speech": [
       60,
-      1180
+      1190
      ]
     }
    },
@@ -1026,10 +2076,10 @@
     "hello": {
      "file": "native/india/male/hello.mp3",
      "text": "Namaste",
-     "ms": 960,
+     "ms": 970,
      "speech": [
       60,
-      900
+      910
      ]
     },
     "thanks": {
@@ -1053,37 +2103,37 @@
     "no": {
      "file": "native/india/male/no.mp3",
      "text": "Nahīn",
-     "ms": 790,
+     "ms": 820,
      "speech": [
       60,
-      730
+      760
      ]
     },
     "sorry": {
      "file": "native/india/male/sorry.mp3",
      "text": "Māf kījiye",
-     "ms": 1230,
+     "ms": 1260,
      "speech": [
       60,
-      1170
+      1200
      ]
     },
     "come": {
      "file": "native/india/male/come.mp3",
      "text": "Āiye",
-     "ms": 840,
+     "ms": 870,
      "speech": [
       60,
-      780
+      810
      ]
     },
     "great": {
      "file": "native/india/male/great.mp3",
      "text": "Bahut baṛhiyā",
-     "ms": 1320,
+     "ms": 1360,
      "speech": [
       60,
-      1260
+      1300
      ]
     }
    }
@@ -1093,64 +2143,64 @@
     "hello": {
      "file": "native/japan/female/hello.mp3",
      "text": "Konnichiwa",
-     "ms": 940,
+     "ms": 970,
      "speech": [
       60,
-      880
+      910
      ]
     },
     "thanks": {
      "file": "native/japan/female/thanks.mp3",
      "text": "Arigatō gozaimasu",
-     "ms": 1480,
+     "ms": 1500,
      "speech": [
       60,
-      1420
+      1440
      ]
     },
     "yes": {
      "file": "native/japan/female/yes.mp3",
      "text": "Hai",
-     "ms": 760,
+     "ms": 780,
      "speech": [
       60,
-      700
+      720
      ]
     },
     "no": {
      "file": "native/japan/female/no.mp3",
      "text": "Iie, chigaimasu",
-     "ms": 1260,
+     "ms": 1280,
      "speech": [
       60,
-      1200
+      1220
      ]
     },
     "sorry": {
      "file": "native/japan/female/sorry.mp3",
      "text": "Sumimasen",
-     "ms": 1010,
+     "ms": 1070,
      "speech": [
       60,
-      950
+      1010
      ]
     },
     "come": {
      "file": "native/japan/female/come.mp3",
      "text": "Kochira e dōzo",
-     "ms": 1230,
+     "ms": 1290,
      "speech": [
       60,
-      1170
+      1230
      ]
     },
     "great": {
      "file": "native/japan/female/great.mp3",
      "text": "Sugoi desu ne",
-     "ms": 1070,
+     "ms": 1170,
      "speech": [
       60,
-      1010
+      1110
      ]
     }
    },
@@ -1158,55 +2208,55 @@
     "hello": {
      "file": "native/japan/male/hello.mp3",
      "text": "Konnichiwa",
-     "ms": 1010,
+     "ms": 1020,
      "speech": [
       60,
-      950
+      960
      ]
     },
     "thanks": {
      "file": "native/japan/male/thanks.mp3",
      "text": "Arigatō gozaimasu",
-     "ms": 2150,
+     "ms": 2190,
      "speech": [
       60,
-      2090
+      2130
      ]
     },
     "yes": {
      "file": "native/japan/male/yes.mp3",
      "text": "Hai",
-     "ms": 660,
+     "ms": 680,
      "speech": [
       60,
-      600
+      620
      ]
     },
     "no": {
      "file": "native/japan/male/no.mp3",
      "text": "Iie, chigaimasu",
-     "ms": 1320,
+     "ms": 1350,
      "speech": [
       60,
-      1260
+      1290
      ]
     },
     "sorry": {
      "file": "native/japan/male/sorry.mp3",
      "text": "Sumimasen",
-     "ms": 1120,
+     "ms": 1160,
      "speech": [
       60,
-      1060
+      1100
      ]
     },
     "come": {
      "file": "native/japan/male/come.mp3",
      "text": "Kochira e dōzo",
-     "ms": 1760,
+     "ms": 1770,
      "speech": [
       60,
-      1700
+      1710
      ]
     },
     "great": {
@@ -1225,10 +2275,10 @@
     "hello": {
      "file": "native/arab/female/hello.mp3",
      "text": "Marhaba",
-     "ms": 780,
+     "ms": 810,
      "speech": [
       60,
-      720
+      750
      ]
     },
     "thanks": {
@@ -1243,46 +2293,46 @@
     "yes": {
      "file": "native/arab/female/yes.mp3",
      "text": "Na'am",
-     "ms": 680,
+     "ms": 690,
      "speech": [
       60,
-      620
+      630
      ]
     },
     "no": {
      "file": "native/arab/female/no.mp3",
      "text": "Lā",
-     "ms": 580,
+     "ms": 600,
      "speech": [
       60,
-      520
+      540
      ]
     },
     "sorry": {
      "file": "native/arab/female/sorry.mp3",
      "text": "Āsfa",
-     "ms": 720,
+     "ms": 730,
      "speech": [
       60,
-      660
+      670
      ]
     },
     "come": {
      "file": "native/arab/female/come.mp3",
      "text": "Ta'āl",
-     "ms": 720,
+     "ms": 740,
      "speech": [
       60,
-      660
+      680
      ]
     },
     "great": {
      "file": "native/arab/female/great.mp3",
      "text": "Mumtāz",
-     "ms": 860,
+     "ms": 870,
      "speech": [
       60,
-      800
+      810
      ]
     }
    },
@@ -1290,64 +2340,64 @@
     "hello": {
      "file": "native/arab/male/hello.mp3",
      "text": "Marhaba",
-     "ms": 750,
+     "ms": 780,
      "speech": [
       60,
-      690
+      720
      ]
     },
     "thanks": {
      "file": "native/arab/male/thanks.mp3",
      "text": "Shukran",
-     "ms": 750,
+     "ms": 760,
      "speech": [
       60,
-      690
+      700
      ]
     },
     "yes": {
      "file": "native/arab/male/yes.mp3",
      "text": "Na'am",
-     "ms": 680,
+     "ms": 700,
      "speech": [
       60,
-      620
+      640
      ]
     },
     "no": {
      "file": "native/arab/male/no.mp3",
      "text": "Lā",
-     "ms": 580,
+     "ms": 600,
      "speech": [
       60,
-      520
+      540
      ]
     },
     "sorry": {
      "file": "native/arab/male/sorry.mp3",
      "text": "Āsif",
-     "ms": 680,
+     "ms": 740,
      "speech": [
       60,
-      620
+      680
      ]
     },
     "come": {
      "file": "native/arab/male/come.mp3",
      "text": "Ta'āl",
-     "ms": 690,
+     "ms": 700,
      "speech": [
       60,
-      630
+      640
      ]
     },
     "great": {
      "file": "native/arab/male/great.mp3",
      "text": "Mumtāz",
-     "ms": 800,
+     "ms": 810,
      "speech": [
       60,
-      740
+      750
      ]
     }
    }

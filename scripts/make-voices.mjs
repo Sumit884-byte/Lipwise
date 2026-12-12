@@ -3,9 +3,14 @@
 //   - English in three accents: US, UK and Indian English, each with a female and a male voice.
 //   - The native word for each phrase (Hindi, Japanese, Arabic), from hand-checked IPA, because
 //     kokoro-js only ships an English phonemizer.
-// Run with `npm run voices` whenever the word or phrase lists change. It needs ffmpeg.
-// Nothing here ships to users: the app only plays the MP3s.
-import { execFileSync } from "node:child_process";
+//   - Each practice word is rendered several ways (as text and as a phoneme spelling, at a few
+//     speeds), and the app's own phoneme model (scripts/judge-clip.mjs) keeps the clip that is most
+//     clearly that word and not its minimal-pair partner (think, not sink). It judges the trimmed
+//     MP3, the file users actually hear.
+// Run with `npm run voices` whenever the word or phrase lists change. It needs ffmpeg and the
+// speech model in public/models. Nothing here ships to users: the app only plays the MP3s.
+import { execFileSync, spawn } from "node:child_process";
+import { createInterface } from "node:readline";
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
@@ -88,10 +93,10 @@ const { KokoroTTS } = await import("kokoro-js");
 const tts = await KokoroTTS.from_pretrained(MODEL, { dtype: "fp32" });
 
 /** English text in any voice: kokoro-js only allows its English voice list, so pick the phoneme set ourselves. */
-async function sayEnglish(text, voice, lang) {
+async function sayEnglish(text, voice, lang, speed = 1) {
   const check = tts._validate_voice;
   tts._validate_voice = () => lang;
-  try { return await tts.generate(text, { voice }); } finally { tts._validate_voice = check; }
+  try { return await tts.generate(text, { voice, speed }); } finally { tts._validate_voice = check; }
 }
 async function sayIpa(ipa, voice, speed = 1) {
   const { input_ids } = tts.tokenizer(ipa, { truncation: true });
@@ -100,6 +105,7 @@ async function sayIpa(ipa, voice, speed = 1) {
 
 // Texts come from the app's own source, so audio and app can't drift apart.
 const { WORDS } = await import(pathToFileURL("src/visemes.ts").href);
+const { LEXICON } = await import(pathToFileURL("src/lexicon.ts").href);
 const { PHRASES } = await import(pathToFileURL("src/phrases.ts").href);
 const english = [...Object.keys(WORDS).map((w) => ({ key: w, text: w })), ...PHRASES.map((p) => ({ key: `phrase-${p.id}`, text: p.text }))];
 
@@ -111,7 +117,7 @@ function speechSpan(x, rate) {
     for (let k = i; k < i + step; k++) s += x[k] * x[k];
     rms.push(Math.sqrt(s / step));
   }
-  const thr = Math.max(...rms) * 0.04;
+  const thr = Math.max(...rms) * 0.02; // low enough to keep quiet first sounds (th, f, s)
   const a = rms.findIndex((r) => r > thr), b = rms.length - 1 - [...rms].reverse().findIndex((r) => r > thr);
   return { start: a * step, end: (b + 1) * step };
 }
@@ -127,17 +133,61 @@ function writeWav(path, x, rate) {
 
 const tmp = "scripts/.cache/tmp.wav";
 /** Trim, encode and describe one clip. */
-function save(audio, file, text) {
+function save(audio, file, text, out = OUT) {
   const rate = audio.sampling_rate, x = audio.audio;
   // Keep 60 ms of silence on each side, so playback starts promptly and nothing is clipped.
   const sp = speechSpan(x, rate), margin = Math.round(0.06 * rate);
   const from = Math.max(0, sp.start - margin), to = Math.min(x.length, sp.end + margin);
   writeWav(tmp, x.subarray(from, to), rate);
-  mkdirSync(dirname(join(OUT, file)), { recursive: true });
-  execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", tmp, "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k", join(OUT, file)]);
+  mkdirSync(dirname(join(out, file)), { recursive: true });
+  execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", tmp, "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k", join(out, file)]);
   const ms = (n) => Math.round((n / rate) * 1000);
-  console.log(file.padEnd(34), `${ms(to - from)} ms`);
+  if (out === OUT) console.log(file.padEnd(34), `${ms(to - from)} ms`);
   return { file, text, ms: ms(to - from), speech: [ms(sp.start - from), ms(sp.end - from)] };
+}
+
+// Best of several renderings for practice words, judged by the phoneme model in its own process.
+const GOOD = 4; // margin (log-likelihood) that counts as clearly right; the app's "not sure" band is ±2
+const SPEEDS = [1, 0.9, 0.8];
+// Phoneme spellings, tried after the plain text: some voices turn th into s, z or d when reading.
+const PRACTICE_IPA = {
+  vine: "vˈaɪn", wine: "wˈaɪn", vest: "vˈɛst", west: "wˈɛst", fan: "fˈæn", pan: "pˈæn", fig: "fˈɪɡ", pig: "pˈɪɡ",
+  fool: "fˈuːl", pool: "pˈuːl", think: "θˈɪŋk", sink: "sˈɪŋk", then: "ðˈɛn", den: "dˈɛn", light: "lˈaɪt",
+  right: "ɹˈaɪt", sip: "sˈɪp", ship: "ʃˈɪp",
+};
+/** Other ways to write a word, for voices that blur its first sound: stress moved to the start,
+ *  the first sound doubled (held longer), and no stress mark. */
+function spellings(ipa) {
+  const bare = ipa.replace("ˈ", "");
+  const first = [...bare][0];
+  return [`ˈ${bare}`, first + ipa, bare];
+}
+const judge = spawn("node", ["scripts/judge-clip.mjs"], { stdio: ["pipe", "pipe", "ignore"] });
+const answers = createInterface({ input: judge.stdout })[Symbol.asyncIterator]();
+const CAND = "scripts/.cache/cand";
+async function judgeClip(audio, word) {
+  save(audio, "take.mp3", word, CAND); // the same trimming and encoding as the real clip
+  judge.stdin.write(`${join(CAND, "take.mp3")}\t${word}\n`);
+  const r = JSON.parse((await answers.next()).value);
+  if (r.error) throw new Error(`judge-clip: ${r.error}`);
+  return r;
+}
+const quality = (r) => (r.offWord ? r.margin - 3 : r.margin);
+async function bestTake(word, a, gender) {
+  const voice = a[gender];
+  const tries = [
+    ...SPEEDS.map((sp) => ({ how: `text@${sp}`, go: () => (a.ipa?.[word] ? sayIpa(a.ipa[word], voice, sp) : sayEnglish(word, voice, a.lang, sp)) })),
+    ...SPEEDS.map((sp) => ({ how: `ipa@${sp}`, go: () => sayIpa(PRACTICE_IPA[word], voice, sp) })),
+    ...spellings(PRACTICE_IPA[word]).map((ipa) => ({ how: `${ipa}@1`, go: () => sayIpa(ipa, voice, 1) })),
+  ];
+  let best = null;
+  for (const t of tries) {
+    const audio = await t.go();
+    const r = await judgeClip(audio, word);
+    if (!best || quality(r) > quality(best.r)) best = { audio, r, how: t.how };
+    if (!r.offWord && r.margin >= GOOD) break;
+  }
+  return best;
 }
 
 for (const d of ["us", "uk", "in", "native", "female", "male"]) rmSync(join(OUT, d), { recursive: true, force: true });
@@ -148,8 +198,22 @@ for (const [accent, a] of Object.entries(ACCENTS)) {
   for (const gender of ["female", "male"]) {
     manifest.clips[accent][gender] = {};
     for (const { key, text } of english) {
-      const audio = a.ipa?.[key] ? await sayIpa(a.ipa[key], a[gender]) : await sayEnglish(text, a[gender], a.lang);
-      manifest.clips[accent][gender][key] = save(audio, `${accent}/${gender}/${key}.mp3`, text);
+      if (!LEXICON[key]) {
+        const audio = a.ipa?.[key] ? await sayIpa(a.ipa[key], a[gender]) : await sayEnglish(text, a[gender], a.lang);
+        manifest.clips[accent][gender][key] = save(audio, `${accent}/${gender}/${key}.mp3`, text);
+        continue;
+      }
+      const { audio, r, how } = await bestTake(key, a, gender);
+      // A practice clip that sounds like its partner would teach the wrong thing. If no rendering
+      // in this voice is clearly the word, leave it out: the app falls back to the US voice.
+      if (accent !== "us" && (r.offWord || r.margin < 2)) {
+        console.log(`${accent}/${gender}/${key}`.padEnd(34), `left out: best margin ${r.margin.toFixed(1)} /${r.heard}/ (${how})`);
+        continue;
+      }
+      const clip = save(audio, `${accent}/${gender}/${key}.mp3`, text);
+      clip.check = { margin: +r.margin.toFixed(1), offWord: r.offWord, heard: r.heard, from: how };
+      console.log("   check: margin", clip.check.margin, r.offWord ? "(off-word)" : "", `/${r.heard}/`, how);
+      manifest.clips[accent][gender][key] = clip;
     }
   }
 }
@@ -165,5 +229,6 @@ for (const [culture, byPhrase] of Object.entries(NATIVE_IPA)) {
     }
   }
 }
+judge.stdin.end();
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 1));
 console.log("wrote", join(OUT, "manifest.json"));

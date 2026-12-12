@@ -2,7 +2,7 @@ import { Check, HelpCircle, X } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { LottieIcon } from "@/components/lottie-icon";
 import { useEngine } from "@/hooks/use-engine";
-import type { Sound } from "@/lexicon";
+import { SOUNDS, SOUND_LABEL } from "@/lexicon";
 import { cn } from "@/lib/utils";
 
 const LABEL = { right: "right", wrong: "not quite", unsure: "not sure" } as const;
@@ -17,7 +17,6 @@ export function ProgressStrip() {
     );
   let streak = 0;
   for (let i = all.length - 1; i >= 0 && all[i].verdict === "right"; i--) streak++;
-  const sounds: Sound[] = ["v", "w", "f", "p"];
   return (
     <div className="space-y-3">
       {streak >= 2 && (
@@ -49,14 +48,14 @@ export function ProgressStrip() {
         ))}
       </div>
       <div className="flex flex-wrap gap-4 text-sm">
-        {sounds.map((s) => {
+        {SOUNDS.map((s) => {
           const last = all.filter((a) => a.sound === s && a.verdict !== "unsure").slice(-10);
           if (!last.length) return null;
           const ok = last.filter((a) => a.verdict === "right").length;
           return (
             <span key={s} className="flex items-center gap-1.5">
               {last.length >= 5 && ok / last.length >= 0.8 && <LottieIcon name="trophy" size={20} />}
-              <strong>{s}</strong> {ok}/{last.length} right <span className="text-muted-foreground">(last {last.length})</span>
+              <strong>{SOUND_LABEL[s]}</strong> {ok}/{last.length} right <span className="text-muted-foreground">(last {last.length})</span>
             </span>
           );
         })}

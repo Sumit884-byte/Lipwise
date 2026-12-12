@@ -1,6 +1,6 @@
 // Attempt history and the progress strip.
 import type { Verdict } from "./feedback";
-import type { Sound } from "./lexicon";
+import { SOUNDS, SOUND_LABEL, type Sound } from "./lexicon";
 
 export interface Attempt {
   word: string;
@@ -44,13 +44,12 @@ export function renderProgress(root: HTMLElement) {
   const cells = recent
     .map((a) => `<span class="cell ${a.verdict}" title="${a.word}: ${LABEL[a.verdict]}${a.match != null ? ` · lip match ${Math.round(a.match * 100)}%` : ""}">${ICON[a.verdict]}<small>${a.word}</small></span>`)
     .join("");
-  const sounds: Sound[] = ["v", "w", "f", "p"];
-  const tallies = sounds
+  const tallies = SOUNDS
     .map((s) => {
       const last = all.filter((a) => a.sound === s && a.verdict !== "unsure").slice(-10);
       if (!last.length) return "";
       const ok = last.filter((a) => a.verdict === "right").length;
-      return `<span class="tally"><strong>${s}</strong> ${ok}/${last.length} right <span class="muted">(last ${last.length})</span></span>`;
+      return `<span class="tally"><strong>${SOUND_LABEL[s]}</strong> ${ok}/${last.length} right <span class="muted">(last ${last.length})</span></span>`;
     })
     .join("");
   root.innerHTML = `<div class="strip">${cells}</div><div class="tallies">${tallies}</div>`;
